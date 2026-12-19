@@ -4,7 +4,7 @@ A web GIS data story and explorer: has air pollution over Alam Sutera (Tangerang
 it compare with Jakarta, four neighbouring townships, Tangerang City and a rural reference, and does it follow
 development? All satellite processing is done in Google Earth Engine.
 
-**Live site: https://alam-sutera-air.vercel.app**
+**Live site: https://alam-sutera-air.vercel.app** · Code: https://github.com/ethannchrstian/alam-sutera-air
 
 **Finding:** NO₂ over Alam Sutera is falling slowly (about −2.2 µmol/m² per year after adjusting for rainfall), at the
 same pace as Jakarta. The change is regional, driven by weather and region-wide traffic, not by construction inside the
@@ -48,8 +48,8 @@ npm run build      # production build in web/dist
 
 ## Deploy (free, Vercel)
 
-Current deploys are made from the command line: `cd web && npx vercel deploy --prod` (after a one-time `npx vercel login`).
-The GitHub route below adds automatic redeploys on every push.
+The Vercel project is connected to this GitHub repository (root directory `web`): **every push to `main` redeploys the
+live site**. A manual deploy from the repo root also works: `npx vercel deploy --prod`.
 
 1. Push this repo to GitHub.
 2. On vercel.com, "Add New Project", import the repo, and set **Root Directory** to `web`. Vercel detects Vite
