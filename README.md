@@ -1,0 +1,62 @@
+# The air over Alam Sutera, 2019–2025
+
+A web GIS data story and explorer: has air pollution over Alam Sutera (Tangerang, Banten) changed since 2019, how does
+it compare with Jakarta, four neighbouring townships, Tangerang City and a rural reference, and does it follow
+development? All satellite processing is done in Google Earth Engine.
+
+**Live site: https://alam-sutera-air.vercel.app**
+
+**Finding:** NO₂ over Alam Sutera is falling slowly (about −2.2 µmol/m² per year after adjusting for rainfall), at the
+same pace as Jakarta. The change is regional, driven by weather and region-wide traffic, not by construction inside the
+township. Full write-up: [`analysis/FINDINGS.md`](analysis/FINDINGS.md).
+
+## What's inside
+
+```
+analysis/              Python + Earth Engine pipeline
+  config.py            project id, years, datasets, paths
+  gee.py               collections, QA masks, monthly composites, areas
+  aoi/                 boundaries (build_aoi.py, SOURCES.md, raw OSM/geoBoundaries files)
+  extract_timeseries.py  monthly means + valid-observation counts per area (CSV)
+  export_rasters.py    yearly / change / built-up PNG map layers on fixed colour scales
+  build_web_data.py    statistics (Mann-Kendall, Sen's slope, rain-adjusted trend) + web JSON
+  FINDINGS.md          conclusion and limitations
+web/                   React + Vite + TypeScript site (MapLibre, ECharts, Tailwind)
+  public/data/         generated data the site reads (do not hand-edit)
+```
+
+## Rebuild the data
+
+```bash
+python -m venv .venv && .venv/Scripts/pip install -r analysis/requirements.txt
+earthengine authenticate            # once
+cd analysis
+../.venv/Scripts/python aoi/build_aoi.py
+../.venv/Scripts/python extract_timeseries.py
+../.venv/Scripts/python export_rasters.py
+../.venv/Scripts/python build_web_data.py
+```
+
+## Run the site
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build in web/dist
+```
+
+## Deploy (free, Vercel)
+
+Current deploys are made from the command line: `cd web && npx vercel deploy --prod` (after a one-time `npx vercel login`).
+The GitHub route below adds automatic redeploys on every push.
+
+1. Push this repo to GitHub.
+2. On vercel.com, "Add New Project", import the repo, and set **Root Directory** to `web`. Vercel detects Vite
+   automatically (build `npm run build`, output `dist`).
+3. Deploy. Every push to the main branch redeploys.
+
+## Data credits
+
+Copernicus Sentinel-5P (ESA/EU), NASA MODIS MAIAC, ECMWF ERA5-Land, Google Dynamic World, JRC GHSL,
+OpenStreetMap contributors (ODbL), geoBoundaries, OpenFreeMap basemap.

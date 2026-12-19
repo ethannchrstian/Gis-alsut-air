@@ -1,0 +1,31 @@
+no2: fixed scale 12.460 – 140.546
+   wrote rasters\no2\2019.png
+   wrote rasters\no2\2020.png
+   wrote rasters\no2\2021.png
+   wrote rasters\no2\2022.png
+   wrote rasters\no2\2023.png
+   wrote rasters\no2\2024.png
+   wrote rasters\no2\2025.png
+   wrote rasters\no2\diff_2019_2025.png
+   wrote rasters\no2\diff_2019_2023.png
+aod: fixed scale 0.041 – 0.551
+   wrote rasters\aod\2019.png
+   wrote rasters\aod\2020.png
+   wrote rasters\aod\2021.png
+   wrote rasters\aod\2022.png
+   wrote rasters\aod\2023.png
+   wrote rasters\aod\2024.png
+   wrote rasters\aod\2025.png
+   wrote rasters\aod\diff_2019_2025.png
+   wrote rasters\aod\diff_2019_2023.png
+co: fixed scale 23.413 – 40.947
+   wrote rasters\co\2019.png
+   wrote rasters\co\2020.png
+   wrote rasters\co\2021.png
+   wrote rasters\co\2022.png
+   wrote rasters\co\2023.png
+   wrote rasters\co\2024.png
+   wrote rasters\co\2025.png
+   wrote rasters\co\diff_2019_2025.png
+   wrote rasters\co\diff_2019_2023.png
+wrote ['aoi.geojson', 'landuse', 'meta.json', 'rasters', 'summary.json', 'timeseries.json', 'weather.json']

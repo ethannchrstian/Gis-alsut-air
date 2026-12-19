@@ -1,0 +1,199 @@
+{
+ "years": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "flaggedYears": {
+  "2020": "reduced_activity"
+ },
+ "bounds": [
+  [
+   105.95,
+   -6.9
+  ],
+  [
+   107.05,
+   -6.0
+  ]
+ ],
+ "diffPairs": [
+  [
+   2019,
+   2025
+  ],
+  [
+   2019,
+   2023
+  ]
+ ],
+ "builtup": {
+  "color": "#3d3a36",
+  "newColor": "#e4572e",
+  "years": [
+   2019,
+   2025
+  ],
+  "source": "Google Dynamic World V1"
+ },
+ "pollutants": [
+  {
+   "id": "no2",
+   "label": "Nitrogen dioxide",
+   "short": "NO\u2082",
+   "source": "Sentinel-5P TROPOMI",
+   "decimals": 0,
+   "description": "A gas from burning fuel: mostly traffic, industry and power plants. Measured as the amount in the air column above the ground, not at street level.",
+   "unit": "\u00b5mol/m\u00b2",
+   "min": 12.4598,
+   "max": 140.5465,
+   "colormap": [
+    "#fcfdbf",
+    "#fec88c",
+    "#fd9266",
+    "#ee5b5e",
+    "#c73d73",
+    "#962c80",
+    "#681c81",
+    "#38106c",
+    "#0e0b2b"
+   ],
+   "diffLimit": 37.2806,
+   "diffColormap": [
+    "#053061",
+    "#2065ab",
+    "#4393c3",
+    "#90c4dd",
+    "#d1e5f0",
+    "#f7f6f6",
+    "#fddbc7",
+    "#f3a481",
+    "#d6604d",
+    "#b1182b",
+    "#67001f"
+   ],
+   "minValidObs": 3
+  },
+  {
+   "id": "aod",
+   "label": "Aerosol optical depth",
+   "short": "AOD",
+   "source": "MODIS MAIAC (Terra + Aqua)",
+   "decimals": 2,
+   "description": "How much haze (fine particles, smoke, dust) dims sunlight passing through the air. Related to PM2.5, but not the same thing.",
+   "unit": "unitless",
+   "min": 0.0411,
+   "max": 0.5508,
+   "colormap": [
+    "#fee838",
+    "#ddc858",
+    "#bbad6d",
+    "#9a9376",
+    "#7c7b78",
+    "#60646f",
+    "#424e6c",
+    "#18376f",
+    "#00224e"
+   ],
+   "diffLimit": 0.1737,
+   "diffColormap": [
+    "#053061",
+    "#2065ab",
+    "#4393c3",
+    "#90c4dd",
+    "#d1e5f0",
+    "#f7f6f6",
+    "#fddbc7",
+    "#f3a481",
+    "#d6604d",
+    "#b1182b",
+    "#67001f"
+   ],
+   "minValidObs": 2
+  },
+  {
+   "id": "co",
+   "label": "Carbon monoxide",
+   "short": "CO",
+   "source": "Sentinel-5P TROPOMI",
+   "decimals": 1,
+   "description": "A gas from incomplete burning (vehicles, fires). Long-lived, so it reflects the whole region more than any single place.",
+   "unit": "mmol/m\u00b2",
+   "min": 23.4135,
+   "max": 40.9466,
+   "colormap": [
+    "#ffffe5",
+    "#fff7bc",
+    "#fee390",
+    "#fec34f",
+    "#fe9829",
+    "#eb6f14",
+    "#cb4b02",
+    "#983404",
+    "#662506"
+   ],
+   "diffLimit": 7.828,
+   "diffColormap": [
+    "#053061",
+    "#2065ab",
+    "#4393c3",
+    "#90c4dd",
+    "#d1e5f0",
+    "#f7f6f6",
+    "#fddbc7",
+    "#f3a481",
+    "#d6604d",
+    "#b1182b",
+    "#67001f"
+   ],
+   "minValidObs": 3
+  }
+ ],
+ "ghsl": {
+  "alam_sutera": {
+   "2015": 0.2389,
+   "2020": 0.2424,
+   "2025": 0.2438
+  },
+  "bsd_city": {
+   "2015": 0.1397,
+   "2020": 0.1459,
+   "2025": 0.1494
+  },
+  "gading_serpong": {
+   "2015": 0.1997,
+   "2020": 0.2078,
+   "2025": 0.213
+  },
+  "lippo_karawaci": {
+   "2015": 0.2362,
+   "2020": 0.2383,
+   "2025": 0.2394
+  },
+  "bintaro_jaya": {
+   "2015": 0.3038,
+   "2020": 0.3079,
+   "2025": 0.309
+  },
+  "jakarta": {
+   "2015": 0.3607,
+   "2020": 0.3621,
+   "2025": 0.3627
+  },
+  "tangerang_city": {
+   "2015": 0.3006,
+   "2020": 0.3025,
+   "2025": 0.3037
+  },
+  "rural_lebak": {
+   "2015": 0.0042,
+   "2020": 0.0044,
+   "2025": 0.005
+  }
+ },
+ "generated": "2026-12-19"
+}

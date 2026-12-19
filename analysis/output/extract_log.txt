@@ -1,0 +1,27 @@
+extracting aod
+  aod 2019: 96 rows
+  aod 2020: 96 rows
+  aod 2021: 96 rows
+  aod 2022: 96 rows
+  aod 2023: 96 rows
+  aod 2024: 96 rows
+  aod 2025: 96 rows
+extracting co
+  co 2019: 96 rows
+  co 2020: 96 rows
+  co 2021: 96 rows
+  co 2022: 96 rows
+  co 2023: 96 rows
+  co 2024: 96 rows
+  co 2025: 96 rows
+extracting builtup
+  builtup DW 2019
+  builtup DW 2020
+  builtup DW 2021
+  builtup DW 2022
+  builtup DW 2023
+  builtup DW 2024
+  builtup DW 2025
+  builtup GHSL 2015
+  builtup GHSL 2020
+  builtup GHSL 2025

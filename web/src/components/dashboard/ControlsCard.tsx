@@ -1,0 +1,102 @@
+import { ChevronDown, Columns2, Layers, MapPin, MousePointerClick, SlidersHorizontal, Wind } from 'lucide-react'
+import { useState } from 'react'
+import { areaOptions, pollutantOptions } from '../../lib/options'
+import { useExplorer, type LayerMode } from '../../store'
+import type { AreaId, Dataset, PollutantId } from '../../types/data'
+import { Legend } from '../Legend'
+import { Field, Segmented, Select, Slider, Switch } from '../ui'
+
+/** Floating control card over the map: what, where, which layer, plus the legend. */
+export function ControlsCard({ data }: { data: Dataset }) {
+  const s = useExplorer()
+  const { meta } = data
+  const p = meta.pollutants.find((x) => x.id === s.pollutant) ?? meta.pollutants[0]
+  const years = meta.years
+  const [more, setMore] = useState(false)
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div data-tour="place">
+        <Field label={<><MapPin size={14} className="text-ink-2" /> Place</>}>
+          <Select<AreaId> label="Place" value={s.area} onChange={(v) => s.set({ area: v })} options={areaOptions()} />
+        </Field>
+      </div>
+
+      <div data-tour="pollutant">
+        <Field label={<><Wind size={14} className="text-ink-2" /> Measure</>}>
+          <Segmented<PollutantId> label="Pollutant" value={s.pollutant} onChange={(v) => s.set({ pollutant: v })} options={pollutantOptions(data)} />
+          <p className="ui text-[12px] leading-snug text-ink-3">
+            {p.label} · {p.source}
+          </p>
+        </Field>
+      </div>
+
+      <div data-tour="layer">
+        <Field label={<><Layers size={14} className="text-ink-2" /> Map shows</>}>
+          <Segmented<LayerMode>
+            label="Map layer"
+            value={s.layer}
+            onChange={(v) => s.set({ layer: v, playing: false, compare: v === 'annual' ? s.compare : false })}
+            options={[
+              { value: 'annual', label: 'Yearly' },
+              { value: 'change', label: 'Change' },
+              { value: 'builtup', label: 'Built-up' },
+            ]}
+          />
+        </Field>
+      </div>
+
+      {s.layer === 'change' && (
+        <Segmented
+          label="Years to compare"
+          value={s.diffPair}
+          onChange={(v) => s.set({ diffPair: v })}
+          options={meta.diffPairs.map(([a, b]) => ({ value: `${a}-${b}`, label: `${a} → ${b}` }))}
+        />
+      )}
+
+      {s.layer === 'annual' && (
+        <div className="space-y-2.5" data-tour="compare">
+          <div className="flex items-center gap-1.5"><Columns2 size={14} className="shrink-0 text-ink-2" /><div className="flex-1"><Switch checked={s.compare} onChange={(v) => s.set({ compare: v, playing: false })} label="Swipe-compare two years" /></div></div>
+          {s.compare && (
+            <div className="grid grid-cols-2 gap-2">
+              <Select label="Left year" value={String(s.leftYear)} onChange={(v) => s.set({ leftYear: Number(v) })} options={years.map((y) => ({ value: String(y), label: `Left ${y}` }))} />
+              <Select label="Right year" value={String(s.rightYear)} onChange={(v) => s.set({ rightYear: Number(v) })} options={years.map((y) => ({ value: String(y), label: `Right ${y}` }))} />
+            </div>
+          )}
+        </div>
+      )}
+
+      <p className="ui -mt-1 flex items-center gap-1.5 text-[12px] text-ink-2">
+        <MousePointerClick size={13} /> Click anywhere on the map to read its value
+      </p>
+
+      <div className="border-t border-rule pt-3.5">
+        <Legend pollutant={p} layer={s.layer} meta={meta} diffPair={s.diffPair} compact />
+      </div>
+
+      <div>
+        <button
+          type="button"
+          aria-expanded={more}
+          onClick={() => setMore((m) => !m)}
+          className="ui flex w-full items-center justify-between rounded-lg py-1 text-[13px] font-semibold text-ink-2 hover:text-ink"
+        >
+          <span className="flex items-center gap-1.5">
+            <SlidersHorizontal size={14} /> Map settings
+          </span>
+          <ChevronDown size={14} className={`transition-transform duration-300 ${more ? 'rotate-180' : ''}`} />
+        </button>
+        {more && (
+          <div className="mt-3 space-y-4">
+            <Field label={`Layer opacity: ${Math.round(s.opacity * 100)}%`}>
+              <Slider label="Layer opacity" min={0.2} max={1} step={0.05} value={s.opacity} onChange={(v) => s.set({ opacity: v })} valueText={`${Math.round(s.opacity * 100)}%`} />
+            </Field>
+            <Switch checked={s.veil} onChange={(v) => s.set({ veil: v })} label="Fade areas outside the study region" />
+            <Switch checked={s.buffer} onChange={(v) => s.set({ buffer: v })} label="Show the 10 km analysis circle" />
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

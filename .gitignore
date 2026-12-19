@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Raw analysis output
+analysis/output/*.tif
+analysis/output/raw/
+
+# Node
+node_modules/
+web/dist/
+.vercel/
+
+# Secrets / local
+.env
+.env.*
+.claude/settings.local.json

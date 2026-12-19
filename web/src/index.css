@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/literata';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+@theme {
+  --color-bg: oklch(1 0 0);
+  --color-ink: oklch(0.2 0.012 265);
+  --color-ink-2: oklch(0.43 0.02 265);
+  --color-ink-3: oklch(0.52 0.015 265);
+  --color-rule: oklch(0.92 0.006 265);
+  --color-haze: oklch(0.965 0.004 265);
+  --color-alam: #d9480f;
+  --color-alam-ink: #b23a0a;
+  --color-alam-soft: oklch(0.95 0.035 45);
+  --color-jakarta: #2a64c7;
+  --color-rural: #0b9b8a;
+  --color-other: #9aa0ab;
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Literata Variable', Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  /* semantic z scale */
+  --z-map: 0;
+  --z-overlay: 10;
+  --z-sticky: 20;
+  --z-drawer: 30;
+  --z-modal: 40;
+  --z-tooltip: 50;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2.5px solid var(--color-alam);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--color-alam-soft); }
+}
+
+@layer utilities {
+  .tnum { font-variant-numeric: tabular-nums; }
+  .ui { font-family: var(--font-display); }
+}
+
+/* MapLibre controls restyled to match the page */
+.maplibregl-ctrl-group {
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgb(20 22 28 / 0.12), 0 0 0 1px rgb(20 22 28 / 0.06) !important;
+}
+.maplibregl-ctrl-attrib {
+  font-family: var(--font-display);
+  font-size: 11px;
+}
+.maplibregl-popup-content {
+  font-family: var(--font-display);
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 16px rgb(20 22 28 / 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Dashboard motion */
+@keyframes fade { from { opacity: 0 } }
+@keyframes pop { from { opacity: 0; transform: translate(-50%, -48%) scale(0.97) } }
+@keyframes sheet-in { from { transform: translateX(100%) } }
+@keyframes tour-in { from { opacity: 0; transform: translateY(6px) } }
+@keyframes acc-down { from { height: 0 } to { height: var(--radix-accordion-content-height) } }
+@keyframes acc-up { from { height: var(--radix-accordion-content-height) } to { height: 0 } }
+
+/* Map value probe */
+.probe-dot { width: 14px; height: 14px; border-radius: 50%; background: #14161c; border: 2.5px solid #fff; box-shadow: 0 1px 4px rgb(20 22 28 / .35); position: relative; }
+.probe-dot::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid #14161c; opacity: 0; animation: probe-ping 1.6s var(--ease-out-quart) infinite; }
+@keyframes probe-ping { 0% { transform: scale(.4); opacity: .7 } 100% { transform: scale(1.6); opacity: 0 } }
+.probe-popup .maplibregl-popup-content { padding: 12px 14px 10px; border-radius: 14px; box-shadow: 0 10px 30px rgb(20 22 28 / .2); animation: tour-in 320ms var(--ease-out-expo); }
+.probe-popup .maplibregl-popup-close-button { font-size: 18px; width: 28px; height: 28px; right: 4px; top: 4px; border-radius: 8px; color: #4e5463; }
+.probe { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; color: #14161c; min-width: 170px; }
+.probe .h { font-size: 12px; font-weight: 600; color: #4e5463; padding-right: 22px; }
+.probe .v { font-size: 24px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.probe .v .u { font-size: 12px; font-weight: 500; color: #4e5463; }
+.probe .s { font-size: 12.5px; color: #4e5463; margin-top: 2px; }
+.probe .in { font-size: 12.5px; margin-top: 6px; padding-top: 6px; border-top: 1px solid #e6e8ec; }
+.probe .c { font-size: 11px; color: #6b7180; margin-top: 3px; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .probe-dot::after { animation: none } .probe-popup .maplibregl-popup-content { animation: none } }
+
+/* Tour button: a light sweep until the tour has been opened once; a glow when the welcome card lands in it */
+.tour-btn-shimmer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .38) 50%, transparent 65%); transform: translateX(-120%); animation: shimmer 5.5s var(--ease-out-quart) 1.5s infinite; pointer-events: none; }
+@keyframes shimmer { 0% { transform: translateX(-120%) } 30%, 100% { transform: translateX(120%) } }
+.tour-btn-glow { animation: glow 1.5s var(--ease-out-quart); }
+@keyframes glow { 0% { box-shadow: 0 0 0 0 rgb(217 72 15 / .7) } 60% { box-shadow: 0 0 0 14px rgb(217 72 15 / 0) } 100% { box-shadow: 0 0 0 0 rgb(217 72 15 / 0) } }
+
+/* Verdict + cards */
+@keyframes pop-in { from { opacity: 0; transform: scale(.96) } }
+@keyframes icon-in { from { opacity: 0; transform: translateY(6px) rotate(-12deg) scale(.7) } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(16px) scale(.96) } }
+.spark-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: spark 900ms var(--ease-out-quart) 120ms forwards; }
+@keyframes spark { to { stroke-dashoffset: 0 } }
+.bar-hatch { background: repeating-linear-gradient(135deg, rgb(20 22 28 / .22) 0 2px, transparent 2px 5px); }
+
+/* Skeleton */
+.skel { background: linear-gradient(90deg, #eef0f3 25%, #f6f7f9 37%, #eef0f3 63%); background-size: 400% 100%; animation: skel 1.4s ease infinite; }
+@keyframes skel { from { background-position: 100% 50% } to { background-position: 0 50% } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-btn-shimmer::after, .tour-btn-glow, .skel { animation: none; }
+  .spark-draw { animation: none; stroke-dashoffset: 0; }
+}

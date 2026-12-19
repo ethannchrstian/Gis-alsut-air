@@ -1,0 +1,1371 @@
+{
+ "no2": {
+  "alam_sutera": {
+   "changePct": -18.1014,
+   "senSlopePerYear": -2.8392,
+   "trendPValue": 0.0616,
+   "trend": "no significant trend",
+   "peakMonth": "07",
+   "lowMonth": "01",
+   "builtupChangePct": 1.2352,
+   "builtup": {
+    "2019": 0.8623,
+    "2025": 0.8747
+   },
+   "annual": {
+    "2019": 107.0885,
+    "2020": 75.6375,
+    "2021": 98.7681,
+    "2022": 82.9437,
+    "2023": 112.9999,
+    "2024": 100.6053,
+    "2025": 87.704
+   },
+   "seasonal": {
+    "01": 46.6256,
+    "02": 66.0541,
+    "03": 63.7501,
+    "04": 80.7998,
+    "05": 110.7447,
+    "06": 118.663,
+    "07": 129.8561,
+    "08": 124.7944,
+    "09": 118.4977,
+    "10": 108.1862,
+    "11": 81.8053,
+    "12": 68.3488
+   },
+   "vsJakartaPct": {
+    "2019": 85.9004,
+    "2020": 87.6932,
+    "2021": 82.9506,
+    "2022": 78.0212,
+    "2023": 97.3968,
+    "2024": 95.8861,
+    "2025": 82.5812
+   },
+   "corrWithJakarta": 0.7886,
+   "validMonths": 75,
+   "rainAdjustedSlopePerYear": -2.2349,
+   "rainAdjustedPValue": 0.073,
+   "rainEffectPer100mm": -6.5469,
+   "rainEffectPValue": 0.1026
+  },
+  "bsd_city": {
+   "changePct": -27.4221,
+   "senSlopePerYear": -2.5376,
+   "trendPValue": 0.0131,
+   "trend": "decreasing",
+   "peakMonth": "07",
+   "lowMonth": "01",
+   "builtupChangePct": 2.544,
+   "builtup": {
+    "2019": 0.5488,
+    "2025": 0.5742
+   },
+   "annual": {
+    "2019": 90.0926,
+    "2020": 61.4291,
+    "2021": 74.552,
+    "2022": 68.5127,
+    "2023": 93.9689,
+    "2024": 72.3014,
+    "2025": 65.3873
+   },
+   "seasonal": {
+    "01": 35.0993,
+    "02": 52.9112,
+    "03": 48.7256,
+    "04": 57.9871,
+    "05": 86.302,
+    "06": 89.0776,
+    "07": 100.1124,
+    "08": 98.3885,
+    "09": 96.3304,
+    "10": 98.6381,
+    "11": 64.2115,
+    "12": 51.3135
+   },
+   "vsJakartaPct": {
+    "2019": 72.2672,
+    "2020": 71.2202,
+    "2021": 62.6126,
+    "2022": 64.4466,
+    "2023": 80.9936,
+    "2024": 68.9098,
+    "2025": 61.568
+   },
+   "corrWithJakarta": 0.6622,
+   "validMonths": 78,
+   "rainAdjustedSlopePerYear": -2.5456,
+   "rainAdjustedPValue": 0.0383,
+   "rainEffectPer100mm": -8.6643,
+   "rainEffectPValue": 0.0224
+  },
+  "gading_serpong": {
+   "changePct": -20.6194,
+   "senSlopePerYear": -2.004,
+   "trendPValue": 0.0816,
+   "trend": "no significant trend",
+   "peakMonth": "07",
+   "lowMonth": "01",
+   "builtupChangePct": 8.5032,
+   "builtup": {
+    "2019": 0.7003,
+    "2025": 0.7854
+   },
+   "annual": {
+    "2019": 98.7121,
+    "2020": 66.7086,
+    "2021": 88.1607,
+    "2022": 77.1755,
+    "2023": 102.0674,
+    "2024": 90.918,
+    "2025": 78.3583
+   },
+   "seasonal": {
+    "01": 41.5224,
+    "02": 62.8617,
+    "03": 57.5071,
+    "04": 69.4394,
+    "05": 100.1541,
+    "06": 103.0615,
+    "07": 115.753,
+    "08": 112.1896,
+    "09": 108.4873,
+    "10": 100.2472,
+    "11": 71.3198,
+    "12": 62.6751
+   },
+   "vsJakartaPct": {
+    "2019": 79.1813,
+    "2020": 77.3411,
+    "2021": 74.042,
+    "2022": 72.5953,
+    "2023": 87.9739,
+    "2024": 86.6532,
+    "2025": 73.7814
+   },
+   "corrWithJakarta": 0.7051,
+   "validMonths": 77,
+   "rainAdjustedSlopePerYear": -2.1632,
+   "rainAdjustedPValue": 0.0747,
+   "rainEffectPer100mm": -6.6944,
+   "rainEffectPValue": 0.0821
+  },
+  "lippo_karawaci": {
+   "changePct": -15.8802,
+   "senSlopePerYear": -1.6457,
+   "trendPValue": 0.2621,
+   "trend": "no significant trend",
+   "peakMonth": "07",
+   "lowMonth": "01",
+   "builtupChangePct": -0.9221,
+   "builtup": {
+    "2019": 0.7564,
+    "2025": 0.7472
+   },
+   "annual": {
+    "2019": 96.9134,
+    "2020": 66.7624,
+    "2021": 90.9422,
+    "2022": 76.8309,
+    "2023": 100.1719,
+    "2024": 92.9722,
+    "2025": 81.5233
+   },
+   "seasonal": {
+    "01": 44.4558,
+    "02": 65.1884,
+    "03": 61.418,
+    "04": 72.1238,
+    "05": 101.3541,
+    "06": 107.941,
+    "07": 116.6523,
+    "08": 112.5701,
+    "09": 107.6108,
+    "10": 94.8731,
+    "11": 70.2959,
+    "12": 65.4536
+   },
+   "vsJakartaPct": {
+    "2019": 77.7385,
+    "2020": 77.4035,
+    "2021": 76.3779,
+    "2022": 72.2712,
+    "2023": 86.3402,
+    "2024": 88.6111,
+    "2025": 76.7616
+   },
+   "corrWithJakarta": 0.7424,
+   "validMonths": 75,
+   "rainAdjustedSlopePerYear": -1.8366,
+   "rainAdjustedPValue": 0.0991,
+   "rainEffectPer100mm": -4.3581,
+   "rainEffectPValue": 0.22
+  },
+  "bintaro_jaya": {
+   "changePct": -23.8513,
+   "senSlopePerYear": -3.8541,
+   "trendPValue": 0.0061,
+   "trend": "decreasing",
+   "peakMonth": "07",
+   "lowMonth": "01",
+   "builtupChangePct": 0.7982,
+   "builtup": {
+    "2019": 0.9225,
+    "2025": 0.9304
+   },
+   "annual": {
+    "2019": 114.7959,
+    "2020": 80.2114,
+    "2021": 97.1989,
+    "2022": 83.2607,
+    "2023": 122.0056,
+    "2024": 94.9998,
+    "2025": 87.4156
+   },
+   "seasonal": {
+    "01": 47.3664,
+    "02": 62.9658,
+    "03": 64.8911,
+    "04": 81.7109,
+    "05": 110.4287,
+    "06": 118.4208,
+    "07": 132.4099,
+    "08": 126.2617,
+    "09": 120.4742,
+    "10": 131.6192,
+    "11": 92.1205,
+    "12": 65.6141
+   },
+   "vsJakartaPct": {
+    "2019": 92.0828,
+    "2020": 92.9962,
+    "2021": 81.6326,
+    "2022": 78.3194,
+    "2023": 105.1591,
+    "2024": 90.5435,
+    "2025": 82.3097
+   },
+   "corrWithJakarta": 0.8021,
+   "validMonths": 76,
+   "rainAdjustedSlopePerYear": -2.8672,
+   "rainAdjustedPValue": 0.0497,
+   "rainEffectPer100mm": -11.2828,
+   "rainEffectPValue": 0.0181
+  },
+  "jakarta": {
+   "changePct": -14.8097,
+   "senSlopePerYear": -2.4053,
+   "trendPValue": 0.0774,
+   "trend": "no significant trend",
+   "peakMonth": "06",
+   "lowMonth": "02",
+   "builtupChangePct": -0.0712,
+   "builtup": {
+    "2019": 0.9003,
+    "2025": 0.8996
+   },
+   "annual": {
+    "2019": 124.6659,
+    "2020": 86.2524,
+    "2021": 119.0686,
+    "2022": 106.3092,
+    "2023": 116.0201,
+    "2024": 104.9217,
+    "2025": 106.2033
+   },
+   "seasonal": {
+    "01": 80.8849,
+    "02": 76.4105,
+    "03": 95.4283,
+    "04": 106.1743,
+    "05": 109.535,
+    "06": 134.0254,
+    "07": 130.1815,
+    "08": 118.8217,
+    "09": 119.8607,
+    "10": 127.3159,
+    "11": 108.6921,
+    "12": 95.9712
+   },
+   "vsJakartaPct": {
+    "2019": 100.0,
+    "2020": 100.0,
+    "2021": 100.0,
+    "2022": 100.0,
+    "2023": 100.0,
+    "2024": 100.0,
+    "2025": 100.0
+   },
+   "corrWithJakarta": 1.0,
+   "validMonths": 83,
+   "rainAdjustedSlopePerYear": -2.7623,
+   "rainAdjustedPValue": 0.0146,
+   "rainEffectPer100mm": -4.4655,
+   "rainEffectPValue": 0.2215
+  },
+  "tangerang_city": {
+   "changePct": -10.3129,
+   "senSlopePerYear": -1.6674,
+   "trendPValue": 0.1463,
+   "trend": "no significant trend",
+   "peakMonth": "06",
+   "lowMonth": "01",
+   "builtupChangePct": -2.1725,
+   "builtup": {
+    "2019": 0.8739,
+    "2025": 0.8522
+   },
+   "annual": {
+    "2019": 105.6783,
+    "2020": 77.0047,
+    "2021": 115.592,
+    "2022": 88.5282,
+    "2023": 105.5933,
+    "2024": 96.7072,
+    "2025": 94.7798
+   },
+   "seasonal": {
+    "01": 53.1438,
+    "02": 60.7628,
+    "03": 70.9893,
+    "04": 90.3362,
+    "05": 114.1202,
+    "06": 138.5559,
+    "07": 133.8037,
+    "08": 127.2285,
+    "09": 115.6291,
+    "10": 101.2163,
+    "11": 81.0578,
+    "12": 70.6588
+   },
+   "vsJakartaPct": {
+    "2019": 84.7692,
+    "2020": 89.2783,
+    "2021": 97.0801,
+    "2022": 83.2743,
+    "2023": 91.0129,
+    "2024": 92.1708,
+    "2025": 89.2438
+   },
+   "corrWithJakarta": 0.7842,
+   "validMonths": 82,
+   "rainAdjustedSlopePerYear": -2.2299,
+   "rainAdjustedPValue": 0.0393,
+   "rainEffectPer100mm": -1.9189,
+   "rainEffectPValue": 0.5785
+  },
+  "rural_lebak": {
+   "changePct": 3.8546,
+   "senSlopePerYear": -0.1274,
+   "trendPValue": 1.0,
+   "trend": "no significant trend",
+   "peakMonth": "05",
+   "lowMonth": "01",
+   "builtupChangePct": 0.0331,
+   "builtup": {
+    "2019": 0.0168,
+    "2025": 0.0172
+   },
+   "annual": {
+    "2019": 19.8111,
+    "2020": 19.0984,
+    "2021": 20.4532,
+    "2022": 19.0514,
+    "2023": 20.8406,
+    "2024": 18.8542,
+    "2025": 20.5747
+   },
+   "seasonal": {
+    "01": 12.1125,
+    "02": 17.2409,
+    "03": 17.7835,
+    "04": 16.0063,
+    "05": 24.7416,
+    "06": 22.8341,
+    "07": 20.9412,
+    "08": 20.0001,
+    "09": 21.3331,
+    "10": 22.7606,
+    "11": 21.4792,
+    "12": 16.6477
+   },
+   "vsJakartaPct": {
+    "2019": 15.8913,
+    "2020": 22.1424,
+    "2021": 17.1777,
+    "2022": 17.9207,
+    "2023": 17.9629,
+    "2024": 17.9698,
+    "2025": 19.3729
+   },
+   "corrWithJakarta": 0.2273,
+   "validMonths": 63,
+   "rainAdjustedSlopePerYear": 0.271,
+   "rainAdjustedPValue": 0.3413,
+   "rainEffectPer100mm": -0.9614,
+   "rainEffectPValue": 0.1052
+  }
+ },
+ "crossTownship": {
+  "no2": {
+   "pearsonR": 0.2244,
+   "pValue": 0.7167,
+   "n": 5,
+   "points": [
+    {
+     "id": "alam_sutera",
+     "builtupChangePct": 1.2352,
+     "senSlopePerYear": -2.8392
+    },
+    {
+     "id": "bsd_city",
+     "builtupChangePct": 2.544,
+     "senSlopePerYear": -2.5376
+    },
+    {
+     "id": "gading_serpong",
+     "builtupChangePct": 8.5032,
+     "senSlopePerYear": -2.004
+    },
+    {
+     "id": "lippo_karawaci",
+     "builtupChangePct": -0.9221,
+     "senSlopePerYear": -1.6457
+    },
+    {
+     "id": "bintaro_jaya",
+     "builtupChangePct": 0.7982,
+     "senSlopePerYear": -3.8541
+    }
+   ]
+  },
+  "aod": {
+   "pearsonR": -0.2621,
+   "pValue": 0.6702,
+   "n": 5,
+   "points": [
+    {
+     "id": "alam_sutera",
+     "builtupChangePct": 1.2352,
+     "senSlopePerYear": 0.0004
+    },
+    {
+     "id": "bsd_city",
+     "builtupChangePct": 2.544,
+     "senSlopePerYear": -0.0072
+    },
+    {
+     "id": "gading_serpong",
+     "builtupChangePct": 8.5032,
+     "senSlopePerYear": -0.002
+    },
+    {
+     "id": "lippo_karawaci",
+     "builtupChangePct": -0.9221,
+     "senSlopePerYear": 0.0035
+    },
+    {
+     "id": "bintaro_jaya",
+     "builtupChangePct": 0.7982,
+     "senSlopePerYear": -0.0054
+    }
+   ]
+  },
+  "co": {
+   "pearsonR": 0.0807,
+   "pValue": 0.8974,
+   "n": 5,
+   "points": [
+    {
+     "id": "alam_sutera",
+     "builtupChangePct": 1.2352,
+     "senSlopePerYear": -0.3544
+    },
+    {
+     "id": "bsd_city",
+     "builtupChangePct": 2.544,
+     "senSlopePerYear": -0.3668
+    },
+    {
+     "id": "gading_serpong",
+     "builtupChangePct": 8.5032,
+     "senSlopePerYear": -0.4161
+    },
+    {
+     "id": "lippo_karawaci",
+     "builtupChangePct": -0.9221,
+     "senSlopePerYear": -0.4293
+    },
+    {
+     "id": "bintaro_jaya",
+     "builtupChangePct": 0.7982,
+     "senSlopePerYear": -0.4629
+    }
+   ]
+  }
+ },
+ "aod": {
+  "alam_sutera": {
+   "changePct": -25.5343,
+   "senSlopePerYear": 0.0004,
+   "trendPValue": 1.0,
+   "trend": "no significant trend",
+   "peakMonth": "07",
+   "lowMonth": "12",
+   "builtupChangePct": 1.2352,
+   "builtup": {
+    "2019": 0.8623,
+    "2025": 0.8747
+   },
+   "annual": {
+    "2019": 0.3615,
+    "2020": null,
+    "2021": 0.4009,
+    "2022": 0.1964,
+    "2023": 0.3049,
+    "2024": 0.3953,
+    "2025": 0.2692
+   },
+   "seasonal": {
+    "01": null,
+    "02": null,
+    "03": 0.1812,
+    "04": 0.1849,
+    "05": 0.3503,
+    "06": 0.3432,
+    "07": 0.3907,
+    "08": 0.3625,
+    "09": 0.2808,
+    "10": 0.2924,
+    "11": null,
+    "12": 0.1694
+   },
+   "vsJakartaPct": {
+    "2019": 100.6004,
+    "2020": null,
+    "2021": 119.2621,
+    "2022": 77.5157,
+    "2023": 95.9896,
+    "2024": 103.7765,
+    "2025": 90.2595
+   },
+   "corrWithJakarta": 0.7857,
+   "validMonths": 35,
+   "rainAdjustedSlopePerYear": 0.0013,
+   "rainAdjustedPValue": 0.8911,
+   "rainEffectPer100mm": -0.0541,
+   "rainEffectPValue": 0.0823
+  },
+  "bsd_city": {
+   "changePct": -17.5987,
+   "senSlopePerYear": -0.0072,
+   "trendPValue": 0.5108,
+   "trend": "no significant trend",
+   "peakMonth": "06",
+   "lowMonth": "02",
+   "builtupChangePct": 2.544,
+   "builtup": {
+    "2019": 0.5488,
+    "2025": 0.5742
+   },
+   "annual": {
+    "2019": 0.3339,
+    "2020": 0.2899,
+    "2021": 0.2922,
+    "2022": 0.2041,
+    "2023": 0.3039,
+    "2024": 0.3225,
+    "2025": 0.2752
+   },
+   "seasonal": {
+    "01": 0.1756,
+    "02": 0.0794,
+    "03": 0.1405,
+    "04": 0.2176,
+    "05": 0.3308,
+    "06": 0.3764,
+    "07": 0.3515,
+    "08": 0.3158,
+    "09": 0.3037,
+    "10": 0.2891,
+    "11": 0.3519,
+    "12": 0.1732
+   },
+   "vsJakartaPct": {
+    "2019": 92.9361,
+    "2020": 101.7095,
+    "2021": 86.9106,
+    "2022": 80.5499,
+    "2023": 95.6893,
+    "2024": 84.6794,
+    "2025": 92.2689
+   },
+   "corrWithJakarta": 0.782,
+   "validMonths": 55,
+   "rainAdjustedSlopePerYear": 0.0023,
+   "rainAdjustedPValue": 0.6983,
+   "rainEffectPer100mm": -0.0475,
+   "rainEffectPValue": 0.0117
+  },
+  "gading_serpong": {
+   "changePct": -14.3259,
+   "senSlopePerYear": -0.002,
+   "trendPValue": 0.9407,
+   "trend": "no significant trend",
+   "peakMonth": "06",
+   "lowMonth": "02",
+   "builtupChangePct": 8.5032,
+   "builtup": {
+    "2019": 0.7003,
+    "2025": 0.7854
+   },
+   "annual": {
+    "2019": 0.3263,
+    "2020": 0.293,
+    "2021": 0.3092,
+    "2022": 0.1859,
+    "2023": 0.2999,
+    "2024": 0.3415,
+    "2025": 0.2795
+   },
+   "seasonal": {
+    "01": null,
+    "02": 0.0747,
+    "03": 0.2129,
+    "04": 0.2252,
+    "05": 0.3217,
+    "06": 0.3561,
+    "07": 0.3453,
+    "08": 0.3323,
+    "09": 0.2681,
+    "10": 0.2868,
+    "11": 0.1682,
+    "12": 0.1765
+   },
+   "vsJakartaPct": {
+    "2019": 90.804,
+    "2020": 102.7784,
+    "2021": 91.973,
+    "2022": 73.3607,
+    "2023": 94.4176,
+    "2024": 89.6672,
+    "2025": 93.7328
+   },
+   "corrWithJakarta": 0.7463,
+   "validMonths": 50,
+   "rainAdjustedSlopePerYear": 0.005,
+   "rainAdjustedPValue": 0.4718,
+   "rainEffectPer100mm": -0.0541,
+   "rainEffectPValue": 0.0116
+  },
+  "lippo_karawaci": {
+   "changePct": -15.6655,
+   "senSlopePerYear": 0.0035,
+   "trendPValue": 0.8098,
+   "trend": "no significant trend",
+   "peakMonth": "07",
+   "lowMonth": "04",
+   "builtupChangePct": -0.9221,
+   "builtup": {
+    "2019": 0.7564,
+    "2025": 0.7472
+   },
+   "annual": {
+    "2019": 0.3393,
+    "2020": 0.3069,
+    "2021": 0.2905,
+    "2022": 0.1859,
+    "2023": 0.3179,
+    "2024": 0.4149,
+    "2025": 0.2862
+   },
+   "seasonal": {
+    "01": 0.212,
+    "02": null,
+    "03": 0.2443,
+    "04": 0.1724,
+    "05": 0.3535,
+    "06": 0.3578,
+    "07": 0.3739,
+    "08": 0.3232,
+    "09": 0.2799,
+    "10": 0.2489,
+    "11": 0.3592,
+    "12": 0.1861
+   },
+   "vsJakartaPct": {
+    "2019": 94.4404,
+    "2020": 107.6559,
+    "2021": 86.4076,
+    "2022": 73.3733,
+    "2023": 100.0862,
+    "2024": 108.9295,
+    "2025": 95.9621
+   },
+   "corrWithJakarta": 0.8264,
+   "validMonths": 46,
+   "rainAdjustedSlopePerYear": 0.0114,
+   "rainAdjustedPValue": 0.1473,
+   "rainEffectPer100mm": -0.0648,
+   "rainEffectPValue": 0.0041
+  },
+  "bintaro_jaya": {
+   "changePct": -24.0712,
+   "senSlopePerYear": -0.0054,
+   "trendPValue": 0.7898,
+   "trend": "no significant trend",
+   "peakMonth": "07",
+   "lowMonth": "03",
+   "builtupChangePct": 0.7982,
+   "builtup": {
+    "2019": 0.9225,
+    "2025": 0.9304
+   },
+   "annual": {
+    "2019": 0.3411,
+    "2020": 0.2548,
+    "2021": 0.3035,
+    "2022": 0.1992,
+    "2023": 0.2451,
+    "2024": 0.3637,
+    "2025": 0.259
+   },
+   "seasonal": {
+    "01": 0.153,
+    "02": null,
+    "03": 0.1225,
+    "04": 0.1879,
+    "05": 0.2894,
+    "06": 0.347,
+    "07": 0.3589,
+    "08": 0.3165,
+    "09": 0.302,
+    "10": 0.2824,
+    "11": 0.2473,
+    "12": 0.1847
+   },
+   "vsJakartaPct": {
+    "2019": 94.9333,
+    "2020": 89.3869,
+    "2021": 90.2816,
+    "2022": 78.6003,
+    "2023": 77.1613,
+    "2024": 95.4788,
+    "2025": 86.8485
+   },
+   "corrWithJakarta": 0.8454,
+   "validMonths": 48,
+   "rainAdjustedSlopePerYear": -0.0043,
+   "rainAdjustedPValue": 0.5837,
+   "rainEffectPer100mm": -0.0427,
+   "rainEffectPValue": 0.095
+  },
+  "jakarta": {
+   "changePct": -17.0029,
+   "senSlopePerYear": 0.0013,
+   "trendPValue": 0.7555,
+   "trend": "no significant trend",
+   "peakMonth": "11",
+   "lowMonth": "01",
+   "builtupChangePct": -0.0712,
+   "builtup": {
+    "2019": 0.9003,
+    "2025": 0.8996
+   },
+   "annual": {
+    "2019": 0.3593,
+    "2020": 0.2851,
+    "2021": 0.3362,
+    "2022": 0.2534,
+    "2023": 0.3176,
+    "2024": 0.3809,
+    "2025": 0.2982
+   },
+   "seasonal": {
+    "01": 0.1087,
+    "02": null,
+    "03": 0.1988,
+    "04": 0.2729,
+    "05": 0.3676,
+    "06": 0.3681,
+    "07": 0.3533,
+    "08": 0.316,
+    "09": 0.3193,
+    "10": 0.2975,
+    "11": 0.5454,
+    "12": 0.2645
+   },
+   "vsJakartaPct": {
+    "2019": 100.0,
+    "2020": 100.0,
+    "2021": 100.0,
+    "2022": 100.0,
+    "2023": 100.0,
+    "2024": 100.0,
+    "2025": 100.0
+   },
+   "corrWithJakarta": 1.0,
+   "validMonths": 51,
+   "rainAdjustedSlopePerYear": 0.0021,
+   "rainAdjustedPValue": 0.7392,
+   "rainEffectPer100mm": -0.0328,
+   "rainEffectPValue": 0.149
+  },
+  "tangerang_city": {
+   "changePct": -23.8375,
+   "senSlopePerYear": -0.0032,
+   "trendPValue": 0.803,
+   "trend": "no significant trend",
+   "peakMonth": "11",
+   "lowMonth": "03",
+   "builtupChangePct": -2.1725,
+   "builtup": {
+    "2019": 0.8739,
+    "2025": 0.8522
+   },
+   "annual": {
+    "2019": 0.3927,
+    "2020": 0.3221,
+    "2021": 0.3487,
+    "2022": 0.2235,
+    "2023": 0.331,
+    "2024": 0.462,
+    "2025": 0.2991
+   },
+   "seasonal": {
+    "01": null,
+    "02": null,
+    "03": 0.1777,
+    "04": 0.2332,
+    "05": 0.3929,
+    "06": 0.3921,
+    "07": 0.3899,
+    "08": 0.3371,
+    "09": 0.3228,
+    "10": 0.3162,
+    "11": 0.4522,
+    "12": 0.2089
+   },
+   "vsJakartaPct": {
+    "2019": 109.2948,
+    "2020": 113.005,
+    "2021": 103.7271,
+    "2022": 88.1875,
+    "2023": 104.2029,
+    "2024": 121.3009,
+    "2025": 100.2947
+   },
+   "corrWithJakarta": 0.9071,
+   "validMonths": 46,
+   "rainAdjustedSlopePerYear": -0.0031,
+   "rainAdjustedPValue": 0.6921,
+   "rainEffectPer100mm": -0.0562,
+   "rainEffectPValue": 0.0368
+  },
+  "rural_lebak": {
+   "changePct": -37.4167,
+   "senSlopePerYear": -0.0126,
+   "trendPValue": 0.0892,
+   "trend": "no significant trend",
+   "peakMonth": "10",
+   "lowMonth": "03",
+   "builtupChangePct": 0.0331,
+   "builtup": {
+    "2019": 0.0168,
+    "2025": 0.0172
+   },
+   "annual": {
+    "2019": 0.2075,
+    "2020": 0.1942,
+    "2021": 0.1648,
+    "2022": 0.0999,
+    "2023": 0.1472,
+    "2024": 0.2347,
+    "2025": 0.1298
+   },
+   "seasonal": {
+    "01": null,
+    "02": 0.1461,
+    "03": 0.0417,
+    "04": 0.0701,
+    "05": 0.1833,
+    "06": 0.1846,
+    "07": 0.177,
+    "08": 0.1902,
+    "09": 0.186,
+    "10": 0.222,
+    "11": 0.1408,
+    "12": 0.0493
+   },
+   "vsJakartaPct": {
+    "2019": 57.7436,
+    "2020": 68.1403,
+    "2021": 49.0332,
+    "2022": 39.4158,
+    "2023": 46.3339,
+    "2024": 61.621,
+    "2025": 43.5411
+   },
+   "corrWithJakarta": 0.6531,
+   "validMonths": 47,
+   "rainAdjustedSlopePerYear": -0.0068,
+   "rainAdjustedPValue": 0.1717,
+   "rainEffectPer100mm": -0.0293,
+   "rainEffectPValue": 0.023
+  }
+ },
+ "co": {
+  "alam_sutera": {
+   "changePct": -17.7857,
+   "senSlopePerYear": -0.3544,
+   "trendPValue": 0.0448,
+   "trend": "decreasing",
+   "peakMonth": "10",
+   "lowMonth": "01",
+   "builtupChangePct": 1.2352,
+   "builtup": {
+    "2019": 0.8623,
+    "2025": 0.8747
+   },
+   "annual": {
+    "2019": 39.5191,
+    "2020": 34.592,
+    "2021": 33.5418,
+    "2022": 32.3889,
+    "2023": 37.5837,
+    "2024": 36.1894,
+    "2025": 32.4904
+   },
+   "seasonal": {
+    "01": 30.272,
+    "02": 31.8866,
+    "03": 32.4866,
+    "04": 32.3822,
+    "05": 34.8937,
+    "06": 35.4052,
+    "07": 34.8192,
+    "08": 37.1468,
+    "09": 40.6732,
+    "10": 42.5717,
+    "11": 37.8637,
+    "12": 31.8368
+   },
+   "vsJakartaPct": {
+    "2019": 101.2694,
+    "2020": 101.3416,
+    "2021": 99.8564,
+    "2022": 98.765,
+    "2023": 99.9572,
+    "2024": 100.7817,
+    "2025": 98.5948
+   },
+   "corrWithJakarta": 0.9755,
+   "validMonths": 84,
+   "rainAdjustedSlopePerYear": -0.4741,
+   "rainAdjustedPValue": 0.0294,
+   "rainEffectPer100mm": -3.0987,
+   "rainEffectPValue": 0.0
+  },
+  "bsd_city": {
+   "changePct": -17.7188,
+   "senSlopePerYear": -0.3668,
+   "trendPValue": 0.036,
+   "trend": "decreasing",
+   "peakMonth": "10",
+   "lowMonth": "01",
+   "builtupChangePct": 2.544,
+   "builtup": {
+    "2019": 0.5488,
+    "2025": 0.5742
+   },
+   "annual": {
+    "2019": 39.0524,
+    "2020": 34.2609,
+    "2021": 32.9873,
+    "2022": 31.9437,
+    "2023": 36.7545,
+    "2024": 36.3837,
+    "2025": 32.1328
+   },
+   "seasonal": {
+    "01": 30.0712,
+    "02": 31.7824,
+    "03": 31.8659,
+    "04": 31.7906,
+    "05": 34.5971,
+    "06": 35.125,
+    "07": 34.2984,
+    "08": 36.5858,
+    "09": 40.0665,
+    "10": 41.8047,
+    "11": 37.0674,
+    "12": 31.7356
+   },
+   "vsJakartaPct": {
+    "2019": 100.0733,
+    "2020": 100.3714,
+    "2021": 98.2056,
+    "2022": 97.4075,
+    "2023": 97.7517,
+    "2024": 101.3226,
+    "2025": 97.5097
+   },
+   "corrWithJakarta": 0.9653,
+   "validMonths": 83,
+   "rainAdjustedSlopePerYear": -0.482,
+   "rainAdjustedPValue": 0.0283,
+   "rainEffectPer100mm": -2.6308,
+   "rainEffectPValue": 0.0001
+  },
+  "gading_serpong": {
+   "changePct": -17.9988,
+   "senSlopePerYear": -0.4161,
+   "trendPValue": 0.0448,
+   "trend": "decreasing",
+   "peakMonth": "10",
+   "lowMonth": "01",
+   "builtupChangePct": 8.5032,
+   "builtup": {
+    "2019": 0.7003,
+    "2025": 0.7854
+   },
+   "annual": {
+    "2019": 39.2196,
+    "2020": 34.4864,
+    "2021": 33.2148,
+    "2022": 32.0844,
+    "2023": 37.1163,
+    "2024": 36.1186,
+    "2025": 32.1605
+   },
+   "seasonal": {
+    "01": 30.0847,
+    "02": 31.8095,
+    "03": 32.1025,
+    "04": 32.0047,
+    "05": 34.673,
+    "06": 35.2428,
+    "07": 34.6271,
+    "08": 36.8858,
+    "09": 40.3367,
+    "10": 42.1525,
+    "11": 37.4095,
+    "12": 31.6434
+   },
+   "vsJakartaPct": {
+    "2019": 100.5017,
+    "2020": 101.0321,
+    "2021": 98.8828,
+    "2022": 97.8366,
+    "2023": 98.7139,
+    "2024": 100.5844,
+    "2025": 97.5938
+   },
+   "corrWithJakarta": 0.9638,
+   "validMonths": 84,
+   "rainAdjustedSlopePerYear": -0.469,
+   "rainAdjustedPValue": 0.0308,
+   "rainEffectPer100mm": -2.9507,
+   "rainEffectPValue": 0.0
+  },
+  "lippo_karawaci": {
+   "changePct": -17.8745,
+   "senSlopePerYear": -0.4293,
+   "trendPValue": 0.0262,
+   "trend": "decreasing",
+   "peakMonth": "10",
+   "lowMonth": "01",
+   "builtupChangePct": -0.9221,
+   "builtup": {
+    "2019": 0.7564,
+    "2025": 0.7472
+   },
+   "annual": {
+    "2019": 39.1242,
+    "2020": 34.616,
+    "2021": 33.3044,
+    "2022": 32.0204,
+    "2023": 37.1889,
+    "2024": 36.3426,
+    "2025": 32.131
+   },
+   "seasonal": {
+    "01": 30.0605,
+    "02": 31.8319,
+    "03": 32.2634,
+    "04": 32.0422,
+    "05": 34.692,
+    "06": 35.2211,
+    "07": 34.7724,
+    "08": 36.9909,
+    "09": 40.3454,
+    "10": 42.2225,
+    "11": 37.4513,
+    "12": 31.6394
+   },
+   "vsJakartaPct": {
+    "2019": 100.2574,
+    "2020": 101.4117,
+    "2021": 99.1497,
+    "2022": 97.6415,
+    "2023": 98.9071,
+    "2024": 101.2084,
+    "2025": 97.5042
+   },
+   "corrWithJakarta": 0.959,
+   "validMonths": 84,
+   "rainAdjustedSlopePerYear": -0.4326,
+   "rainAdjustedPValue": 0.0472,
+   "rainEffectPer100mm": -3.0374,
+   "rainEffectPValue": 0.0
+  },
+  "bintaro_jaya": {
+   "changePct": -17.7475,
+   "senSlopePerYear": -0.4629,
+   "trendPValue": 0.0262,
+   "trend": "decreasing",
+   "peakMonth": "10",
+   "lowMonth": "01",
+   "builtupChangePct": 0.7982,
+   "builtup": {
+    "2019": 0.9225,
+    "2025": 0.9304
+   },
+   "annual": {
+    "2019": 39.6094,
+    "2020": 34.3236,
+    "2021": 33.3607,
+    "2022": 32.3641,
+    "2023": 37.4907,
+    "2024": 35.8113,
+    "2025": 32.5797
+   },
+   "seasonal": {
+    "01": 30.4408,
+    "02": 32.0578,
+    "03": 32.6297,
+    "04": 32.3161,
+    "05": 34.8044,
+    "06": 35.0743,
+    "07": 34.3422,
+    "08": 36.8238,
+    "09": 40.4409,
+    "10": 42.4183,
+    "11": 37.877,
+    "12": 31.6995
+   },
+   "vsJakartaPct": {
+    "2019": 101.5006,
+    "2020": 100.5552,
+    "2021": 99.3174,
+    "2022": 98.6894,
+    "2023": 99.7096,
+    "2024": 99.7286,
+    "2025": 98.8658
+   },
+   "corrWithJakarta": 0.9841,
+   "validMonths": 84,
+   "rainAdjustedSlopePerYear": -0.5148,
+   "rainAdjustedPValue": 0.0184,
+   "rainEffectPer100mm": -3.0563,
+   "rainEffectPValue": 0.0
+  },
+  "jakarta": {
+   "changePct": -15.5555,
+   "senSlopePerYear": -0.2555,
+   "trendPValue": 0.1431,
+   "trend": "no significant trend",
+   "peakMonth": "10",
+   "lowMonth": "01",
+   "builtupChangePct": -0.0712,
+   "builtup": {
+    "2019": 0.9003,
+    "2025": 0.8996
+   },
+   "annual": {
+    "2019": 39.0238,
+    "2020": 34.1341,
+    "2021": 33.59,
+    "2022": 32.7939,
+    "2023": 37.5999,
+    "2024": 35.9087,
+    "2025": 32.9534
+   },
+   "seasonal": {
+    "01": 31.1511,
+    "02": 32.9191,
+    "03": 33.4334,
+    "04": 32.9923,
+    "05": 34.5105,
+    "06": 34.4666,
+    "07": 33.8806,
+    "08": 35.6656,
+    "09": 39.1836,
+    "10": 42.1389,
+    "11": 38.461,
+    "12": 32.9181
+   },
+   "vsJakartaPct": {
+    "2019": 100.0,
+    "2020": 100.0,
+    "2021": 100.0,
+    "2022": 100.0,
+    "2023": 100.0,
+    "2024": 100.0,
+    "2025": 100.0
+   },
+   "corrWithJakarta": 1.0,
+   "validMonths": 84,
+   "rainAdjustedSlopePerYear": -0.4299,
+   "rainAdjustedPValue": 0.0363,
+   "rainEffectPer100mm": -2.7902,
+   "rainEffectPValue": 0.0001
+  },
+  "tangerang_city": {
+   "changePct": -16.9401,
+   "senSlopePerYear": -0.2852,
+   "trendPValue": 0.1431,
+   "trend": "no significant trend",
+   "peakMonth": "10",
+   "lowMonth": "01",
+   "builtupChangePct": -2.1725,
+   "builtup": {
+    "2019": 0.8739,
+    "2025": 0.8522
+   },
+   "annual": {
+    "2019": 39.6061,
+    "2020": 34.82,
+    "2021": 33.9273,
+    "2022": 32.6124,
+    "2023": 38.0904,
+    "2024": 36.742,
+    "2025": 32.8967
+   },
+   "seasonal": {
+    "01": 30.396,
+    "02": 32.0015,
+    "03": 32.9282,
+    "04": 32.8519,
+    "05": 35.2493,
+    "06": 35.7804,
+    "07": 35.4022,
+    "08": 37.5651,
+    "09": 40.9503,
+    "10": 42.9016,
+    "11": 38.2712,
+    "12": 32.0365
+   },
+   "vsJakartaPct": {
+    "2019": 101.4921,
+    "2020": 102.0096,
+    "2021": 101.0041,
+    "2022": 99.4467,
+    "2023": 101.3046,
+    "2024": 102.3205,
+    "2025": 99.8279
+   },
+   "corrWithJakarta": 0.9761,
+   "validMonths": 84,
+   "rainAdjustedSlopePerYear": -0.3945,
+   "rainAdjustedPValue": 0.0721,
+   "rainEffectPer100mm": -3.2818,
+   "rainEffectPValue": 0.0
+  },
+  "rural_lebak": {
+   "changePct": -14.7125,
+   "senSlopePerYear": -0.2742,
+   "trendPValue": 0.0262,
+   "trend": "decreasing",
+   "peakMonth": "10",
+   "lowMonth": "01",
+   "builtupChangePct": 0.0331,
+   "builtup": {
+    "2019": 0.0168,
+    "2025": 0.0172
+   },
+   "annual": {
+    "2019": 31.3053,
+    "2020": 29.3118,
+    "2021": 27.7983,
+    "2022": 26.3218,
+    "2023": 29.2801,
+    "2024": 29.7367,
+    "2025": 26.6995
+   },
+   "seasonal": {
+    "01": 25.8381,
+    "02": 27.7184,
+    "03": 27.7034,
+    "04": 26.2971,
+    "05": 28.0545,
+    "06": 27.4381,
+    "07": 26.6995,
+    "08": 29.1833,
+    "09": 32.1888,
+    "10": 34.552,
+    "11": 31.2113,
+    "12": 26.7497
+   },
+   "vsJakartaPct": {
+    "2019": 80.2211,
+    "2020": 85.8725,
+    "2021": 82.7576,
+    "2022": 80.2643,
+    "2023": 77.873,
+    "2024": 82.8118,
+    "2025": 81.0219
+   },
+   "corrWithJakarta": 0.8622,
+   "validMonths": 84,
+   "rainAdjustedSlopePerYear": -0.2176,
+   "rainAdjustedPValue": 0.1545,
+   "rainEffectPer100mm": -1.4783,
+   "rainEffectPValue": 0.0
+  }
+ },
+ "weather": {
+  "annualRainMm": {
+   "2019": 1678.0,
+   "2020": 2483.0,
+   "2021": 2343.0,
+   "2022": 2207.0,
+   "2023": 1409.0,
+   "2024": 2109.0,
+   "2025": 2446.0
+  },
+  "no2_vs_rain": {
+   "pearsonR": -0.827,
+   "pValue": 0.0423,
+   "n": 6
+  },
+  "no2_anomaly_vs_rain_anomaly": {
+   "pearsonR": -0.2323,
+   "pValue": 0.0648,
+   "n": 64
+  },
+  "aod_vs_rain": {
+   "pearsonR": -0.1055,
+   "pValue": 0.8424,
+   "n": 6
+  },
+  "aod_anomaly_vs_rain_anomaly": {
+   "pearsonR": -0.315,
+   "pValue": 0.0653,
+   "n": 35
+  },
+  "co_vs_rain": {
+   "pearsonR": -0.852,
+   "pValue": 0.0312,
+   "n": 6
+  },
+  "co_anomaly_vs_rain_anomaly": {
+   "pearsonR": -0.5075,
+   "pValue": 0.0,
+   "n": 72
+  }
+ }
+}
