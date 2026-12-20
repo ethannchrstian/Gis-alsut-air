@@ -61,6 +61,8 @@ def export_pollutant(pid, meta):
     cmap = palette(COLORMAPS[pid], lo=0.0, hi=0.92 if pid == "no2" else 1.0)
     print(f"{pid}: fixed scale {vmin:.3f} – {vmax:.3f}")
     for y in config.YEARS:
+        if (config.WEB_DATA_DIR / "rasters" / pid / f"{y}.png").exists() and "--force" not in sys.argv:
+            continue
         save_thumb(smooth(annual[y]), {"min": vmin, "max": vmax, "palette": cmap},
                    config.WEB_DATA_DIR / "rasters" / pid / f"{y}.png")
 
@@ -70,6 +72,9 @@ def export_pollutant(pid, meta):
     dlim = percentiles(first, d["scale"], (98,))[0]
     dpal = palette(COLORMAPS["diff"], n=11)
     for (a, b), img in diffs.items():
+        out = config.WEB_DATA_DIR / "rasters" / pid / f"diff_{a}_{b}.png"
+        if out.exists() and "--force" not in sys.argv:
+            continue
         save_thumb(smooth(img), {"min": -dlim, "max": dlim, "palette": dpal},
                    config.WEB_DATA_DIR / "rasters" / pid / f"diff_{a}_{b}.png")
     meta[pid] = {"min": round(vmin, 4), "max": round(vmax, 4), "colormap": cmap,
@@ -94,7 +99,7 @@ def main():
     gee.init()
     path = config.OUTPUT_DIR / "raster_meta.json"
     meta = json.loads(path.read_text()) if path.exists() else {}
-    targets = sys.argv[1:] or POLLUTANTS + ["builtup"]
+    targets = [a for a in sys.argv[1:] if not a.startswith('--')] or POLLUTANTS + ["builtup"]
     for t in targets:
         export_builtup(meta) if t == "builtup" else export_pollutant(t, meta)
         meta["bounds"] = [[config.MAP_BOUNDS[0], config.MAP_BOUNDS[1]],

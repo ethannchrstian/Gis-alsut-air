@@ -48,5 +48,6 @@ BUILTUP = {"dynamic_world": "GOOGLE/DYNAMICWORLD/V1",
 # Map/raster extent [west, south, east, north]; covers every AOI including the rural reference.
 MAP_BOUNDS = (105.95, -6.90, 107.05, -6.00)
 TOWNSHIP_BUFFER_M = 10_000  # NO2/CO only, see gee.areas()
-DIFF_PAIRS = [(2019, 2025), (2019, 2023)]
+# Every pair of years (earlier -> later). The first pair sets the shared colour limit, so keep 2019 -> 2025 first.
+DIFF_PAIRS = [(2019, 2025)] + [(a, b) for a in range(2019, 2026) for b in range(a + 1, 2026) if (a, b) != (2019, 2025)]
 BUILTUP_YEARS = [2019, 2025]

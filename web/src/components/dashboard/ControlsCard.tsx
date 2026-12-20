@@ -46,14 +46,35 @@ export function ControlsCard({ data }: { data: Dataset }) {
         </Field>
       </div>
 
-      {s.layer === 'change' && (
-        <Segmented
-          label="Years to compare"
-          value={s.diffPair}
-          onChange={(v) => s.set({ diffPair: v })}
-          options={meta.diffPairs.map(([a, b]) => ({ value: `${a}-${b}`, label: `${a} → ${b}` }))}
-        />
-      )}
+      {s.layer === 'change' && (() => {
+        const [from, to] = s.diffPair.split('-').map(Number)
+        const setPair = (a: number, b: number) => {
+          if (a >= b) b = years.find((y) => y > a) ?? years[years.length - 1]
+          s.set({ diffPair: `${a}-${b}` })
+        }
+        return (
+          <div className="space-y-2">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+              <label className="ui block text-[12px] font-semibold text-ink-2">
+                From
+                <div className="mt-1">
+                  <Select label="Change from year" value={String(from)} onChange={(v) => setPair(Number(v), to)} options={years.slice(0, -1).map((y) => ({ value: String(y), label: String(y) }))} />
+                </div>
+              </label>
+              <span className="ui pb-2.5 text-ink-2" aria-hidden>
+                →
+              </span>
+              <label className="ui block text-[12px] font-semibold text-ink-2">
+                To
+                <div className="mt-1">
+                  <Select label="Change to year" value={String(to)} onChange={(v) => setPair(from, Number(v))} options={years.filter((y) => y > from).map((y) => ({ value: String(y), label: String(y) }))} />
+                </div>
+              </label>
+            </div>
+            {(from === 2020 || to === 2020) && <p className="ui text-[12px] leading-snug text-ink-2">2020 was the pandemic year, with unusually little traffic.</p>}
+          </div>
+        )
+      })()}
 
       {s.layer === 'annual' && (
         <div className="space-y-2.5" data-tour="compare">

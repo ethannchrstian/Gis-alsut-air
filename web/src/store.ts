@@ -51,7 +51,10 @@ function fromUrl(): Partial<ExplorerState> {
   const l = q.get('l') as LayerMode | null
   if (l && LAYERS.includes(l)) out.layer = l
   const d = q.get('d')
-  if (d && /^\d{4}-\d{4}$/.test(d)) out.diffPair = d
+  if (d && /^\d{4}-\d{4}$/.test(d)) {
+    const [a, b] = d.split('-').map(Number)
+    if (YEARS.includes(a) && YEARS.includes(b) && a < b) out.diffPair = d
+  }
   if (q.get('c') === '1') out.compare = true
   const t = q.get('t') as InsightTab | null
   if (t && TABS.includes(t)) out.tab = t
