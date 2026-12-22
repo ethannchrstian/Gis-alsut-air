@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import type { ReactNode } from 'react'
 import type { Dataset } from '../../types/data'
 import { LIMITS, METHOD_STEPS, SOURCES } from '../Method'
+import { FEATURES } from '../../features'
 
 function Section({ value, title, sub, children }: { value: string; title: string; sub: string; children: ReactNode }) {
   return (
@@ -90,6 +91,45 @@ export function MethodSheet({ data, open, onOpenChange }: { data: Dataset; open:
                   ))}
                 </dl>
               </Section>
+
+              {(FEATURES.trendMap || FEATURES.wind) && (
+                <Section value="spatial" title="Spatial analysis" sub="Per-pixel trends, hotspot clusters and wind">
+                  <dl className="space-y-4">
+                    {FEATURES.trendMap && (
+                      <>
+                        <div>
+                          <dt className="ui text-[14.5px] font-semibold">Per-pixel trend (Trend layer)</dt>
+                          <dd className="mt-0.5 text-[0.95rem] leading-relaxed text-ink/80">
+                            For every satellite pixel, each month's value minus that calendar month's average gives a deseasonalised series
+                            (2020 left out). Sen's slope measures its trend, expressed as % of the pixel's mean per year, and the Mann-Kendall
+                            test (normal approximation) asks whether it is real. Pixels with p ≥ 0.05 are faded; pixels with fewer than 30 clear
+                            months are left blank. The trend is not rain-adjusted, unlike the headline numbers.
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="ui text-[14.5px] font-semibold">Hotspot clusters (Getis-Ord Gi*)</dt>
+                          <dd className="mt-0.5 text-[0.95rem] leading-relaxed text-ink/80">
+                            Gi* compares each pixel's 5 × 5 neighbourhood with the whole map. A high z-score marks a cluster of worsening
+                            trends, a low one a cluster of improving trends, at 90, 95 and 99% confidence. Satellite fields are smooth, so
+                            neighbouring pixels are not independent; read the clusters as "where change concentrates", not as proof.
+                          </dd>
+                        </div>
+                      </>
+                    )}
+                    {FEATURES.wind && (
+                      <div>
+                        <dt className="ui text-[14.5px] font-semibold">Wind and pollution (Wind tab)</dt>
+                        <dd className="mt-0.5 text-[0.95rem] leading-relaxed text-ink/80">
+                          Every day's satellite average for each place (kept when at least half the area was clear) is paired with ERA5-Land
+                          10 m wind at 06:00 UTC, close to Sentinel-5P's 13:30 local overpass. Each day is compared with the average for its
+                          calendar month, then grouped into eight wind directions; whiskers are 95% confidence intervals. Days under 1.5 m/s
+                          count as calm. NO₂ and CO only: daily haze (AOD) data is too sparse.
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                </Section>
+              )}
 
               <Section value="areas" title="Places compared" sub="Nine areas, from one township to a rural reference">
                 <p className="text-[0.97rem] leading-relaxed text-ink/85">

@@ -1,5 +1,8 @@
 import { ChevronDown, Columns2, Layers, MapPin, MousePointerClick, SlidersHorizontal, Wind } from 'lucide-react'
 import { useState } from 'react'
+import { FEATURES } from '../../features'
+import { useExtras } from '../../lib/extras'
+import { AREA_NAME } from '../../lib/areas'
 import { areaOptions, pollutantOptions } from '../../lib/options'
 import { useExplorer, type LayerMode } from '../../store'
 import type { AreaId, Dataset, PollutantId } from '../../types/data'
@@ -13,6 +16,7 @@ export function ControlsCard({ data }: { data: Dataset }) {
   const p = meta.pollutants.find((x) => x.id === s.pollutant) ?? meta.pollutants[0]
   const years = meta.years
   const [more, setMore] = useState(false)
+  const extras = useExtras()
 
   return (
     <div className="flex flex-col gap-4">
@@ -40,7 +44,8 @@ export function ControlsCard({ data }: { data: Dataset }) {
             options={[
               { value: 'annual', label: 'Yearly' },
               { value: 'change', label: 'Change' },
-              { value: 'builtup', label: 'Built-up' },
+              ...(FEATURES.trendMap ? [{ value: 'trend' as const, label: 'Trend' }] : []),
+              { value: 'builtup', label: 'Built' },
             ]}
           />
         </Field>
@@ -72,6 +77,29 @@ export function ControlsCard({ data }: { data: Dataset }) {
               </label>
             </div>
             {(from === 2020 || to === 2020) && <p className="ui text-[12px] leading-snug text-ink-2">2020 was the pandemic year, with unusually little traffic.</p>}
+          </div>
+        )
+      })()}
+
+      {s.layer === 'trend' && (() => {
+        const t = extras?.trendAreas?.[s.pollutant]?.[s.area]
+        const pc = (x?: number) => `${Math.round((x ?? 0) * 100)}%`
+        return (
+          <div className="space-y-2.5">
+            <Switch checked={s.hotspots} onChange={(v) => s.set({ hotspots: v })} label="Show hotspot clusters (Gi*)" />
+            <p className="ui text-[12px] leading-snug text-ink-2">
+              {s.hotspots
+                ? 'Groups of neighbouring squares that changed the same way, more than chance would give.'
+                : 'Each square’s own trend, seasons removed, 2020 left out. Faded squares could be noise.'}
+            </p>
+            {t && (
+              <p className="ui rounded-lg bg-haze px-3 py-2 text-[12.5px] leading-snug text-ink">
+                <b>{AREA_NAME[s.area]}:</b>{' '}
+                {s.hotspots
+                  ? `${pc(t.cold)} of the area is in an improving cluster, ${pc(t.hot)} in a worsening one.`
+                  : `${pc(t.sigDown)} of squares got significantly cleaner, ${pc(t.sigUp)} significantly dirtier.`}
+              </p>
+            )}
           </div>
         )
       })()}

@@ -60,3 +60,15 @@ live site**. A manual deploy from the repo root also works: `npx vercel deploy -
 
 Copernicus Sentinel-5P (ESA/EU), NASA MODIS MAIAC, ECMWF ERA5-Land, Google Dynamic World, JRC GHSL,
 OpenStreetMap contributors (ODbL), geoBoundaries, OpenFreeMap basemap.
+
+## Optional spatial analyses
+
+`analysis/spatial_extras.py` adds three analyses on top of the core pipeline. They write only to
+`web/public/data/extras/` and the site loads them as an optional extra:
+
+- **Trend layer**: every pixel's own 2019–2025 trend (Sen's slope, Mann-Kendall test, 2020 left out),
+  with **Getis-Ord Gi\*** hotspot clusters of improving or worsening trends.
+- **Wind tab**: daily satellite NO₂ and CO per area paired with ERA5-Land wind at the overpass,
+  showing which wind directions bring dirtier air than usual for the month.
+
+To turn either off, set it to `false` in `web/src/features.ts`.

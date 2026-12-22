@@ -1,0 +1,1714 @@
+{
+ "trend": {
+  "no2": {
+   "limit": 4.5,
+   "colormap": [
+    "#053061",
+    "#2065ab",
+    "#4393c3",
+    "#90c4dd",
+    "#d1e5f0",
+    "#f7f6f6",
+    "#fddbc7",
+    "#f3a481",
+    "#d6604d",
+    "#b1182b",
+    "#67001f"
+   ],
+   "sigP": 0.05,
+   "minMonths": 30
+  },
+  "co": {
+   "limit": 1.5,
+   "colormap": [
+    "#053061",
+    "#2065ab",
+    "#4393c3",
+    "#90c4dd",
+    "#d1e5f0",
+    "#f7f6f6",
+    "#fddbc7",
+    "#f3a481",
+    "#d6604d",
+    "#b1182b",
+    "#67001f"
+   ],
+   "sigP": 0.05,
+   "minMonths": 30
+  },
+  "aod": {
+   "limit": 11.5,
+   "colormap": [
+    "#053061",
+    "#2065ab",
+    "#4393c3",
+    "#90c4dd",
+    "#d1e5f0",
+    "#f7f6f6",
+    "#fddbc7",
+    "#f3a481",
+    "#d6604d",
+    "#b1182b",
+    "#67001f"
+   ],
+   "sigP": 0.05,
+   "minMonths": 30
+  }
+ },
+ "trendAreas": {
+  "no2": {
+   "alam_sutera": {
+    "pct": -2.6038,
+    "sigDown": 0.3572,
+    "sigUp": 0,
+    "cold": 0.2921,
+    "hot": 0
+   },
+   "bsd_city": {
+    "pct": -3.1613,
+    "sigDown": 0.3536,
+    "sigUp": 0,
+    "cold": 0.407,
+    "hot": 0
+   },
+   "gading_serpong": {
+    "pct": -2.6919,
+    "sigDown": 0.2789,
+    "sigUp": 0,
+    "cold": 0.291,
+    "hot": 0
+   },
+   "lippo_karawaci": {
+    "pct": -2.1246,
+    "sigDown": 0.2181,
+    "sigUp": 0,
+    "cold": 0.1631,
+    "hot": 0
+   },
+   "bintaro_jaya": {
+    "pct": -3.2346,
+    "sigDown": 0.4806,
+    "sigUp": 0,
+    "cold": 0.5142,
+    "hot": 0
+   },
+   "jakarta": {
+    "pct": -2.235,
+    "sigDown": 0.3181,
+    "sigUp": 0,
+    "cold": 0.056,
+    "hot": 0
+   },
+   "tangerang_city": {
+    "pct": -1.9632,
+    "sigDown": 0.3886,
+    "sigUp": 0,
+    "cold": 0.0009,
+    "hot": 0
+   },
+   "rural_lebak": {
+    "pct": 0.6798,
+    "sigDown": 0.0053,
+    "sigUp": 0.061,
+    "cold": 0,
+    "hot": 0.1704
+   }
+  },
+  "co": {
+   "alam_sutera": {
+    "pct": -1.2717,
+    "sigDown": 0.5578,
+    "sigUp": 0,
+    "cold": 0.271,
+    "hot": 0
+   },
+   "bsd_city": {
+    "pct": -1.1544,
+    "sigDown": 0.4051,
+    "sigUp": 0,
+    "cold": 0.1849,
+    "hot": 0
+   },
+   "gading_serpong": {
+    "pct": -1.216,
+    "sigDown": 0.4466,
+    "sigUp": 0,
+    "cold": 0.1903,
+    "hot": 0
+   },
+   "lippo_karawaci": {
+    "pct": -1.1898,
+    "sigDown": 0.3736,
+    "sigUp": 0,
+    "cold": 0.1472,
+    "hot": 0
+   },
+   "bintaro_jaya": {
+    "pct": -1.2854,
+    "sigDown": 0.6197,
+    "sigUp": 0,
+    "cold": 0.378,
+    "hot": 0
+   },
+   "jakarta": {
+    "pct": -1.0862,
+    "sigDown": 0.2894,
+    "sigUp": 0,
+    "cold": 0.061,
+    "hot": 0
+   },
+   "tangerang_city": {
+    "pct": -1.1836,
+    "sigDown": 0.2981,
+    "sigUp": 0,
+    "cold": 0.1631,
+    "hot": 0
+   },
+   "rural_lebak": {
+    "pct": -1.0254,
+    "sigDown": 0.3371,
+    "sigUp": 0,
+    "cold": 0.0298,
+    "hot": 0
+   }
+  },
+  "aod": {
+   "alam_sutera": {
+    "pct": 4.3314,
+    "sigDown": 0,
+    "sigUp": 0.0795,
+    "cold": 0,
+    "hot": 0.6259
+   },
+   "bsd_city": {
+    "pct": -1.0696,
+    "sigDown": 0,
+    "sigUp": 0.0,
+    "cold": 0,
+    "hot": 0.0047
+   },
+   "gading_serpong": {
+    "pct": 4.7296,
+    "sigDown": 0,
+    "sigUp": 0.3349,
+    "cold": 0,
+    "hot": 0.609
+   },
+   "lippo_karawaci": {
+    "pct": 1.4865,
+    "sigDown": 0,
+    "sigUp": 0.0979,
+    "cold": 0,
+    "hot": 0.1904
+   },
+   "bintaro_jaya": {
+    "pct": -2.1004,
+    "sigDown": 0.0645,
+    "sigUp": 0,
+    "cold": 0,
+    "hot": 0
+   },
+   "jakarta": {
+    "pct": -0.8043,
+    "sigDown": 0.008,
+    "sigUp": 0.0083,
+    "cold": 0,
+    "hot": 0
+   },
+   "tangerang_city": {
+    "pct": -1.3792,
+    "sigDown": 0.0217,
+    "sigUp": 0.0106,
+    "cold": 0,
+    "hot": 0.0254
+   },
+   "rural_lebak": {
+    "pct": -5.2191,
+    "sigDown": 0.2768,
+    "sigUp": 0,
+    "cold": 0.0533,
+    "hot": 0
+   }
+  }
+ },
+ "hotspot": {
+  "hot": [
+   "#f4a582",
+   "#d6604d",
+   "#b2182b"
+  ],
+  "cold": [
+   "#92c5de",
+   "#4393c3",
+   "#2166ac"
+  ],
+  "bins": [
+   1.645,
+   1.96,
+   2.576
+  ],
+  "radiusPixels": 2
+ },
+ "wind": {
+  "no2": {
+   "alam_sutera": {
+    "days": 536,
+    "calmDays": 73,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 116,
+      "share": 21.6,
+      "anomPct": 17.8,
+      "ci": 9.2,
+      "dry": 60
+     },
+     {
+      "dir": "NE",
+      "days": 183,
+      "share": 34.1,
+      "anomPct": 11.1,
+      "ci": 6.5,
+      "dry": 161
+     },
+     {
+      "dir": "E",
+      "days": 25,
+      "share": 4.7,
+      "anomPct": -3.6,
+      "ci": 14.0,
+      "dry": 25
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 11,
+      "share": 2.1,
+      "anomPct": -59.0,
+      "ci": 8.2,
+      "dry": 1
+     },
+     {
+      "dir": "W",
+      "days": 73,
+      "share": 13.6,
+      "anomPct": -40.6,
+      "ci": 7.4,
+      "dry": 6
+     },
+     {
+      "dir": "NW",
+      "days": 55,
+      "share": 10.3,
+      "anomPct": -3.9,
+      "ci": 9.1,
+      "dry": 6
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 73,
+      "anomPct": -2.4,
+      "ci": 7.4
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 296,
+      "anomPct": 10.3,
+      "ci": 5.3
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 167,
+      "anomPct": -17.2,
+      "ci": 6.7
+     }
+    ]
+   },
+   "bintaro_jaya": {
+    "days": 459,
+    "calmDays": 52,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 91,
+      "share": 19.8,
+      "anomPct": 26.8,
+      "ci": 9.1,
+      "dry": 49
+     },
+     {
+      "dir": "NE",
+      "days": 159,
+      "share": 34.6,
+      "anomPct": 11.2,
+      "ci": 7.3,
+      "dry": 144
+     },
+     {
+      "dir": "E",
+      "days": 19,
+      "share": 4.1,
+      "anomPct": -12.0,
+      "ci": 17.8,
+      "dry": 18
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 5,
+      "share": 1.1,
+      "anomPct": -53.8,
+      "ci": 13.5,
+      "dry": 1
+     },
+     {
+      "dir": "W",
+      "days": 85,
+      "share": 18.5,
+      "anomPct": -43.1,
+      "ci": 6.5,
+      "dry": 10
+     },
+     {
+      "dir": "NW",
+      "days": 48,
+      "share": 10.5,
+      "anomPct": 2.7,
+      "ci": 13.0,
+      "dry": 4
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 52,
+      "anomPct": -3.6,
+      "ci": 10.3
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 266,
+      "anomPct": 13.6,
+      "ci": 6.0
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 141,
+      "anomPct": -24.3,
+      "ci": 6.2
+     }
+    ]
+   },
+   "bsd_city": {
+    "days": 488,
+    "calmDays": 123,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 76,
+      "share": 15.6,
+      "anomPct": 36.5,
+      "ci": 14.8,
+      "dry": 41
+     },
+     {
+      "dir": "NE",
+      "days": 125,
+      "share": 25.6,
+      "anomPct": 19.7,
+      "ci": 7.9,
+      "dry": 118
+     },
+     {
+      "dir": "E",
+      "days": 13,
+      "share": 2.7,
+      "anomPct": -7.8,
+      "ci": 16.4,
+      "dry": 12
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 14,
+      "share": 2.9,
+      "anomPct": -58.6,
+      "ci": 9.6,
+      "dry": 2
+     },
+     {
+      "dir": "W",
+      "days": 87,
+      "share": 17.8,
+      "anomPct": -41.4,
+      "ci": 6.8,
+      "dry": 13
+     },
+     {
+      "dir": "NW",
+      "days": 50,
+      "share": 10.2,
+      "anomPct": 0.2,
+      "ci": 14.6,
+      "dry": 13
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 123,
+      "anomPct": -5.8,
+      "ci": 7.3
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 261,
+      "anomPct": 13.5,
+      "ci": 7.0
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 104,
+      "anomPct": -26.9,
+      "ci": 7.9
+     }
+    ]
+   },
+   "gading_serpong": {
+    "days": 494,
+    "calmDays": 99,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 95,
+      "share": 19.2,
+      "anomPct": 22.6,
+      "ci": 12.3,
+      "dry": 53
+     },
+     {
+      "dir": "NE",
+      "days": 142,
+      "share": 28.7,
+      "anomPct": 14.0,
+      "ci": 6.8,
+      "dry": 133
+     },
+     {
+      "dir": "E",
+      "days": 17,
+      "share": 3.4,
+      "anomPct": 0.7,
+      "ci": 21.6,
+      "dry": 17
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 12,
+      "share": 2.4,
+      "anomPct": -59.0,
+      "ci": 9.0,
+      "dry": 2
+     },
+     {
+      "dir": "W",
+      "days": 75,
+      "share": 15.2,
+      "anomPct": -38.9,
+      "ci": 8.3,
+      "dry": 6
+     },
+     {
+      "dir": "NW",
+      "days": 54,
+      "share": 10.9,
+      "anomPct": -1.7,
+      "ci": 12.5,
+      "dry": 10
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 99,
+      "anomPct": -4.3,
+      "ci": 7.8
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 267,
+      "anomPct": 9.6,
+      "ci": 6.3
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 128,
+      "anomPct": -16.7,
+      "ci": 8.2
+     }
+    ]
+   },
+   "jakarta": {
+    "days": 789,
+    "calmDays": 51,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 184,
+      "share": 23.3,
+      "anomPct": 21.2,
+      "ci": 5.9,
+      "dry": 90
+     },
+     {
+      "dir": "NE",
+      "days": 360,
+      "share": 45.6,
+      "anomPct": -6.3,
+      "ci": 3.3,
+      "dry": 311
+     },
+     {
+      "dir": "E",
+      "days": 42,
+      "share": 5.3,
+      "anomPct": -18.5,
+      "ci": 7.4,
+      "dry": 41
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 1,
+      "share": 0.1,
+      "anomPct": -42.3,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "W",
+      "days": 55,
+      "share": 7.0,
+      "anomPct": -33.7,
+      "ci": 8.6,
+      "dry": 6
+     },
+     {
+      "dir": "NW",
+      "days": 96,
+      "share": 12.2,
+      "anomPct": 0.4,
+      "ci": 7.5,
+      "dry": 13
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 51,
+      "anomPct": 20.1,
+      "ci": 10.4
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 448,
+      "anomPct": 9.3,
+      "ci": 3.7
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 290,
+      "anomPct": -17.9,
+      "ci": 3.2
+     }
+    ]
+   },
+   "lippo_karawaci": {
+    "days": 533,
+    "calmDays": 95,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 107,
+      "share": 20.1,
+      "anomPct": 14.7,
+      "ci": 9.5,
+      "dry": 55
+     },
+     {
+      "dir": "NE",
+      "days": 163,
+      "share": 30.6,
+      "anomPct": 10.0,
+      "ci": 6.0,
+      "dry": 147
+     },
+     {
+      "dir": "E",
+      "days": 26,
+      "share": 4.9,
+      "anomPct": 14.6,
+      "ci": 15.5,
+      "dry": 26
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 13,
+      "share": 2.4,
+      "anomPct": -59.9,
+      "ci": 7.5,
+      "dry": 2
+     },
+     {
+      "dir": "W",
+      "days": 64,
+      "share": 12.0,
+      "anomPct": -39.6,
+      "ci": 7.4,
+      "dry": 7
+     },
+     {
+      "dir": "NW",
+      "days": 65,
+      "share": 12.2,
+      "anomPct": 0.9,
+      "ci": 10.0,
+      "dry": 9
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 95,
+      "anomPct": -3.5,
+      "ci": 6.7
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 291,
+      "anomPct": 6.9,
+      "ci": 5.0
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 147,
+      "anomPct": -11.4,
+      "ci": 7.8
+     }
+    ]
+   },
+   "rural_lebak": {
+    "days": 440,
+    "calmDays": 29,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 8,
+      "share": 1.8,
+      "anomPct": 74.5,
+      "ci": 50.4,
+      "dry": 0
+     },
+     {
+      "dir": "NE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "E",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SE",
+      "days": 32,
+      "share": 7.3,
+      "anomPct": 4.0,
+      "ci": 11.5,
+      "dry": 31
+     },
+     {
+      "dir": "S",
+      "days": 261,
+      "share": 59.3,
+      "anomPct": -1.4,
+      "ci": 4.7,
+      "dry": 214
+     },
+     {
+      "dir": "SW",
+      "days": 57,
+      "share": 13.0,
+      "anomPct": -13.1,
+      "ci": 14.2,
+      "dry": 7
+     },
+     {
+      "dir": "W",
+      "days": 28,
+      "share": 6.4,
+      "anomPct": -16.7,
+      "ci": 12.8,
+      "dry": 5
+     },
+     {
+      "dir": "NW",
+      "days": 25,
+      "share": 5.7,
+      "anomPct": 0.0,
+      "ci": 16.5,
+      "dry": 1
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 29,
+      "anomPct": 29.6,
+      "ci": 22.6
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 162,
+      "anomPct": 3.4,
+      "ci": 7.4
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 249,
+      "anomPct": -5.7,
+      "ci": 4.8
+     }
+    ]
+   },
+   "tangerang_city": {
+    "days": 756,
+    "calmDays": 68,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 172,
+      "share": 22.8,
+      "anomPct": 7.8,
+      "ci": 5.8,
+      "dry": 81
+     },
+     {
+      "dir": "NE",
+      "days": 313,
+      "share": 41.4,
+      "anomPct": 4.4,
+      "ci": 4.0,
+      "dry": 274
+     },
+     {
+      "dir": "E",
+      "days": 58,
+      "share": 7.7,
+      "anomPct": 5.3,
+      "ci": 8.3,
+      "dry": 57
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 6,
+      "share": 0.8,
+      "anomPct": -56.9,
+      "ci": 14.6,
+      "dry": 1
+     },
+     {
+      "dir": "W",
+      "days": 62,
+      "share": 8.2,
+      "anomPct": -36.3,
+      "ci": 7.6,
+      "dry": 8
+     },
+     {
+      "dir": "NW",
+      "days": 77,
+      "share": 10.2,
+      "anomPct": -5.5,
+      "ci": 6.8,
+      "dry": 4
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 68,
+      "anomPct": -0.2,
+      "ci": 6.9
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 456,
+      "anomPct": 5.1,
+      "ci": 3.5
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 232,
+      "anomPct": -10.0,
+      "ci": 4.6
+     }
+    ]
+   }
+  },
+  "co": {
+   "alam_sutera": {
+    "days": 1285,
+    "calmDays": 203,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 326,
+      "share": 25.4,
+      "anomPct": 6.7,
+      "ci": 1.6,
+      "dry": 196
+     },
+     {
+      "dir": "NE",
+      "days": 444,
+      "share": 34.6,
+      "anomPct": 0.4,
+      "ci": 1.4,
+      "dry": 393
+     },
+     {
+      "dir": "E",
+      "days": 47,
+      "share": 3.7,
+      "anomPct": -10.5,
+      "ci": 3.4,
+      "dry": 45
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 17,
+      "share": 1.3,
+      "anomPct": -19.2,
+      "ci": 6.1,
+      "dry": 4
+     },
+     {
+      "dir": "W",
+      "days": 106,
+      "share": 8.2,
+      "anomPct": -13.3,
+      "ci": 2.1,
+      "dry": 10
+     },
+     {
+      "dir": "NW",
+      "days": 142,
+      "share": 11.1,
+      "anomPct": -2.7,
+      "ci": 2.2,
+      "dry": 25
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 203,
+      "anomPct": 1.3,
+      "ci": 1.8
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 812,
+      "anomPct": 1.9,
+      "ci": 1.0
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 270,
+      "anomPct": -6.7,
+      "ci": 2.0
+     }
+    ]
+   },
+   "bintaro_jaya": {
+    "days": 1282,
+    "calmDays": 187,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 339,
+      "share": 26.4,
+      "anomPct": 7.3,
+      "ci": 1.7,
+      "dry": 211
+     },
+     {
+      "dir": "NE",
+      "days": 447,
+      "share": 34.9,
+      "anomPct": -0.2,
+      "ci": 1.4,
+      "dry": 393
+     },
+     {
+      "dir": "E",
+      "days": 43,
+      "share": 3.4,
+      "anomPct": -10.5,
+      "ci": 3.5,
+      "dry": 41
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 8,
+      "share": 0.6,
+      "anomPct": -19.3,
+      "ci": 6.4,
+      "dry": 2
+     },
+     {
+      "dir": "W",
+      "days": 107,
+      "share": 8.3,
+      "anomPct": -14.4,
+      "ci": 2.1,
+      "dry": 9
+     },
+     {
+      "dir": "NW",
+      "days": 151,
+      "share": 11.8,
+      "anomPct": -3.1,
+      "ci": 2.2,
+      "dry": 22
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 187,
+      "anomPct": 1.3,
+      "ci": 1.8
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 832,
+      "anomPct": 2.0,
+      "ci": 1.0
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 263,
+      "anomPct": -7.2,
+      "ci": 2.1
+     }
+    ]
+   },
+   "bsd_city": {
+    "days": 1255,
+    "calmDays": 297,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 298,
+      "share": 23.7,
+      "anomPct": 5.6,
+      "ci": 1.7,
+      "dry": 178
+     },
+     {
+      "dir": "NE",
+      "days": 371,
+      "share": 29.6,
+      "anomPct": -0.2,
+      "ci": 1.5,
+      "dry": 332
+     },
+     {
+      "dir": "E",
+      "days": 26,
+      "share": 2.1,
+      "anomPct": -12.2,
+      "ci": 4.3,
+      "dry": 23
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 21,
+      "share": 1.7,
+      "anomPct": -18.8,
+      "ci": 5.8,
+      "dry": 5
+     },
+     {
+      "dir": "W",
+      "days": 103,
+      "share": 8.2,
+      "anomPct": -12.3,
+      "ci": 2.1,
+      "dry": 11
+     },
+     {
+      "dir": "NW",
+      "days": 139,
+      "share": 11.1,
+      "anomPct": -2.1,
+      "ci": 2.1,
+      "dry": 32
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 297,
+      "anomPct": 2.3,
+      "ci": 1.5
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 780,
+      "anomPct": 1.4,
+      "ci": 1.0
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 178,
+      "anomPct": -9.8,
+      "ci": 2.3
+     }
+    ]
+   },
+   "gading_serpong": {
+    "days": 1272,
+    "calmDays": 253,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 313,
+      "share": 24.6,
+      "anomPct": 6.2,
+      "ci": 1.6,
+      "dry": 188
+     },
+     {
+      "dir": "NE",
+      "days": 402,
+      "share": 31.6,
+      "anomPct": -0.2,
+      "ci": 1.4,
+      "dry": 354
+     },
+     {
+      "dir": "E",
+      "days": 41,
+      "share": 3.2,
+      "anomPct": -8.6,
+      "ci": 3.9,
+      "dry": 38
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 20,
+      "share": 1.6,
+      "anomPct": -19.0,
+      "ci": 6.1,
+      "dry": 5
+     },
+     {
+      "dir": "W",
+      "days": 101,
+      "share": 7.9,
+      "anomPct": -12.7,
+      "ci": 2.2,
+      "dry": 10
+     },
+     {
+      "dir": "NW",
+      "days": 142,
+      "share": 11.2,
+      "anomPct": -2.6,
+      "ci": 2.1,
+      "dry": 30
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 253,
+      "anomPct": 2.1,
+      "ci": 1.7
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 790,
+      "anomPct": 1.6,
+      "ci": 1.0
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 229,
+      "anomPct": -8.0,
+      "ci": 2.0
+     }
+    ]
+   },
+   "jakarta": {
+    "days": 1364,
+    "calmDays": 110,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 343,
+      "share": 25.1,
+      "anomPct": 7.7,
+      "ci": 1.7,
+      "dry": 194
+     },
+     {
+      "dir": "NE",
+      "days": 573,
+      "share": 42.0,
+      "anomPct": -0.8,
+      "ci": 1.2,
+      "dry": 506
+     },
+     {
+      "dir": "E",
+      "days": 59,
+      "share": 4.3,
+      "anomPct": -10.3,
+      "ci": 2.6,
+      "dry": 58
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 4,
+      "share": 0.3,
+      "anomPct": -24.9,
+      "ci": 7.7,
+      "dry": 2
+     },
+     {
+      "dir": "W",
+      "days": 93,
+      "share": 6.8,
+      "anomPct": -15.2,
+      "ci": 2.3,
+      "dry": 9
+     },
+     {
+      "dir": "NW",
+      "days": 182,
+      "share": 13.3,
+      "anomPct": -2.4,
+      "ci": 1.9,
+      "dry": 29
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 110,
+      "anomPct": 3.3,
+      "ci": 2.4
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 816,
+      "anomPct": 2.0,
+      "ci": 1.0
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 438,
+      "anomPct": -4.5,
+      "ci": 1.6
+     }
+    ]
+   },
+   "lippo_karawaci": {
+    "days": 1274,
+    "calmDays": 237,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 314,
+      "share": 24.6,
+      "anomPct": 6.3,
+      "ci": 1.7,
+      "dry": 186
+     },
+     {
+      "dir": "NE",
+      "days": 400,
+      "share": 31.4,
+      "anomPct": 0.3,
+      "ci": 1.5,
+      "dry": 350
+     },
+     {
+      "dir": "E",
+      "days": 48,
+      "share": 3.8,
+      "anomPct": -9.1,
+      "ci": 3.2,
+      "dry": 46
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 23,
+      "share": 1.8,
+      "anomPct": -19.4,
+      "ci": 5.4,
+      "dry": 4
+     },
+     {
+      "dir": "W",
+      "days": 103,
+      "share": 8.1,
+      "anomPct": -12.7,
+      "ci": 2.2,
+      "dry": 10
+     },
+     {
+      "dir": "NW",
+      "days": 149,
+      "share": 11.7,
+      "anomPct": -2.8,
+      "ci": 2.0,
+      "dry": 32
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 237,
+      "anomPct": 2.1,
+      "ci": 1.7
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 787,
+      "anomPct": 1.7,
+      "ci": 1.0
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 250,
+      "anomPct": -7.3,
+      "ci": 1.9
+     }
+    ]
+   },
+   "rural_lebak": {
+    "days": 1295,
+    "calmDays": 206,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 27,
+      "share": 2.1,
+      "anomPct": 5.9,
+      "ci": 3.5,
+      "dry": 2
+     },
+     {
+      "dir": "NE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "E",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SE",
+      "days": 97,
+      "share": 7.5,
+      "anomPct": -2.8,
+      "ci": 2.5,
+      "dry": 91
+     },
+     {
+      "dir": "S",
+      "days": 676,
+      "share": 52.2,
+      "anomPct": 1.6,
+      "ci": 1.0,
+      "dry": 573
+     },
+     {
+      "dir": "SW",
+      "days": 114,
+      "share": 8.8,
+      "anomPct": -6.2,
+      "ci": 2.3,
+      "dry": 24
+     },
+     {
+      "dir": "W",
+      "days": 110,
+      "share": 8.5,
+      "anomPct": -5.9,
+      "ci": 2.0,
+      "dry": 12
+     },
+     {
+      "dir": "NW",
+      "days": 65,
+      "share": 5.0,
+      "anomPct": -0.9,
+      "ci": 2.7,
+      "dry": 4
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 206,
+      "anomPct": 2.2,
+      "ci": 1.5
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 606,
+      "anomPct": 0.3,
+      "ci": 1.1
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 483,
+      "anomPct": -1.3,
+      "ci": 1.1
+     }
+    ]
+   },
+   "tangerang_city": {
+    "days": 1301,
+    "calmDays": 151,
+    "sectors": [
+     {
+      "dir": "N",
+      "days": 315,
+      "share": 24.2,
+      "anomPct": 6.7,
+      "ci": 1.7,
+      "dry": 179
+     },
+     {
+      "dir": "NE",
+      "days": 481,
+      "share": 37.0,
+      "anomPct": 0.8,
+      "ci": 1.4,
+      "dry": 422
+     },
+     {
+      "dir": "E",
+      "days": 71,
+      "share": 5.5,
+      "anomPct": -7.7,
+      "ci": 3.1,
+      "dry": 68
+     },
+     {
+      "dir": "SE",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "S",
+      "days": 0,
+      "share": 0.0,
+      "anomPct": null,
+      "ci": null,
+      "dry": 0
+     },
+     {
+      "dir": "SW",
+      "days": 13,
+      "share": 1.0,
+      "anomPct": -23.0,
+      "ci": 6.4,
+      "dry": 3
+     },
+     {
+      "dir": "W",
+      "days": 112,
+      "share": 8.6,
+      "anomPct": -13.1,
+      "ci": 2.1,
+      "dry": 10
+     },
+     {
+      "dir": "NW",
+      "days": 158,
+      "share": 12.1,
+      "anomPct": -3.2,
+      "ci": 2.0,
+      "dry": 23
+     }
+    ],
+    "speeds": [
+     {
+      "label": "Calm (<1.5 m/s)",
+      "days": 151,
+      "anomPct": 2.1,
+      "ci": 2.1
+     },
+     {
+      "label": "Light (1.5\u20133)",
+      "days": 793,
+      "anomPct": 1.9,
+      "ci": 1.1
+     },
+     {
+      "label": "Breezy (>3)",
+      "days": 357,
+      "anomPct": -5.1,
+      "ci": 1.7
+     }
+    ]
+   }
+  }
+ },
+ "jakartaBearing": {
+  "alam_sutera": 91,
+  "alam_sutera_10km": 92,
+  "bsd_city": 73,
+  "gading_serpong": 86,
+  "lippo_karawaci": 93,
+  "bintaro_jaya": 80,
+  "tangerang_city": 105,
+  "rural_lebak": 57
+ },
+ "windMeta": {
+  "overpassUtc": 6,
+  "calm": 1.5,
+  "source": "ECMWF/ERA5_LAND/HOURLY 10 m wind",
+  "minValid": 0.5
+ }
+}

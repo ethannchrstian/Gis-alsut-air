@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { BarChart3, Building2, EyeOff, Link2, CalendarRange, ChevronDown, ChevronUp, ChevronsDown, ChevronsUp, CloudRain, Maximize2, Scale, TrendingDown, X, type LucideIcon } from 'lucide-react'
-import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from 'react'
 import { AREA_NAME, colorFor } from '../../lib/areas'
 import { fmtP, fmtPct, fmtSigned, fmtValue, monthName } from '../../lib/format'
 import { useSize, verdictFor } from '../../lib/insight'
@@ -13,6 +13,10 @@ import { TimeSeriesChart } from '../charts/TimeSeriesChart'
 import { areaOptions } from '../../lib/options'
 import { Select } from '../ui'
 import { Timeline } from './Timeline'
+import { Compass, Gauge, Wind as WindIcon } from 'lucide-react'
+import { FEATURES } from '../../features'
+import { compass, compassWord, useExtras, type Extras, type WindArea } from '../../lib/extras'
+import { MiniRose, PollutionRose, WindAnomalyBars } from '../charts/WindCharts'
 
 /* ---------- sparkline ---------- */
 
@@ -75,7 +79,37 @@ interface ViewDef {
   sub: string
 }
 
-function useViews(data: Dataset, p: Pollutant, area: AreaId): ViewDef[] {
+/** The dirtiest and cleanest wind directions with enough days to trust. */
+function windExtremes(w: WindArea) {
+  const ok = w.sectors.map((x, i) => ({ ...x, i })).filter((x) => x.days >= 8 && x.anomPct != null)
+  if (ok.length < 2) return null
+  const worst = ok.reduce((a, b) => (b.anomPct! > a.anomPct! ? b : a))
+  const best = ok.reduce((a, b) => (b.anomPct! < a.anomPct! ? b : a))
+  const common = w.sectors.reduce((a, b) => (b.share > a.share ? b : a))
+  return { worst, best, common }
+}
+
+function windView(extras: Extras | null, p: Pollutant, area: AreaId): ViewDef | null {
+  const w = FEATURES.wind ? extras?.wind?.[p.id]?.[area] : undefined
+  const ex = w && windExtremes(w)
+  if (!w || !ex) return null
+  const jk = extras?.jakartaBearing?.[area]
+  const fromJakarta = jk != null && compass(jk) === ex.worst.dir
+  return {
+    id: 'wind',
+    label: 'Wind',
+    icon: WindIcon,
+    value: `Worst from ${ex.worst.dir}`,
+    spark: <MiniRose wind={w} highlight={ex.worst.i} />,
+    headline:
+      area === 'jakarta'
+        ? `${p.short} over Jakarta is ${Math.round(ex.worst.anomPct!)}% above usual when the wind comes from the ${compassWord(ex.worst.dir)}`
+        : `${fmtSigned(ex.worst.anomPct!, 0)}% ${p.short} when the wind blows from the ${compassWord(ex.worst.dir)}${fromJakarta ? ', where Jakarta lies' : ''}; ${fmtSigned(ex.best.anomPct!, 0)}% from the ${compassWord(ex.best.dir)}`,
+    sub: 'Wind at the satellite’s early-afternoon pass, every day since 2019. Petal length: how often the wind came from that side. Colour: how dirty those days were compared with the usual for the month, so the monsoon’s seasonal swing doesn’t fool it.',
+  }
+}
+
+function useViews(data: Dataset, p: Pollutant, area: AreaId, extras: Extras | null): ViewDef[] {
   const s = data.summary[p.id][area]
   const ct = data.summary.crossTownship[p.id]
   const v = verdictFor(s)
@@ -124,6 +158,10 @@ function useViews(data: Dataset, p: Pollutant, area: AreaId): ViewDef[] {
       headline: ct.pValue > 0.1 ? `Building more did not make ${p.short} worse: the townships that grew most are not the ones getting dirtier` : `Townships that built more had different ${p.short} trends`,
       sub: `One dot per township: new built-up land since 2019 against its ${p.short} trend. With five townships (${fmtP(ct.pValue)}), only a strong link would show.`,
     },
+    ...(() => {
+      const w = windView(extras, p, area)
+      return w ? [w] : []
+    })(),
   ]
 }
 
@@ -154,6 +192,42 @@ function ViewBody({ data, p, tab, area, compareTo, width, height }: { data: Data
   const narrow = width < 640
   const h = Math.max(180, height)
   const mainW = withSide ? 'lg:grid-cols-[minmax(0,1fr)_230px]' : ''
+  const extras = useExtras()
+
+  if (tab === 'wind') {
+    const w = extras?.wind?.[p.id]?.[area]
+    const ex = w && windExtremes(w)
+    if (!w || !ex) return <p className="ui py-6 text-sm text-ink-2">No wind analysis for this measure.</p>
+    const jk = extras?.jakartaBearing?.[area]
+    const calm = w.speeds[0]
+    const breezy = w.speeds[w.speeds.length - 1]
+    const two = width >= 700
+    return (
+      <div className={`grid gap-5 ${withSide ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_230px]' : two ? 'grid-cols-2' : ''}`}>
+        <div className="min-w-0">
+          <p className="ui mb-1 text-xs font-semibold text-ink-2">How often the wind blows from each side</p>
+          <PollutionRose wind={w} pollutant={p} jakartaBearing={area === 'jakarta' ? undefined : jk} height={two ? h - 22 : 280} />
+          <div className="ui -mt-1 flex items-center justify-center gap-2 text-[11.5px] text-ink-2">
+            <span>cleaner</span>
+            <span className="h-2 w-24 rounded-full" style={{ background: 'linear-gradient(90deg, rgb(42,100,199), rgb(226,228,233), rgb(196,60,44))' }} />
+            <span>dirtier than usual</span>
+          </div>
+        </div>
+        <div className="min-w-0">
+          <p className="ui mb-1 text-xs font-semibold text-ink-2">{p.short} compared with the usual for the month</p>
+          <WindAnomalyBars wind={w} pollutant={p} height={two ? h - 22 : 280} />
+        </div>
+        {withSide && (
+          <div className="hidden flex-col gap-4 border-l border-rule pl-5 pt-1 lg:flex">
+            <Fact icon={WindIcon} label={`Dirtiest: from the ${compassWord(ex.worst.dir)}`} value={`${fmtSigned(ex.worst.anomPct!, 0)}%`} note={`${ex.worst.days} days, ± ${ex.worst.ci?.toFixed(0) ?? '?'} (95%)`} />
+            {jk != null && area !== 'jakarta' && <Fact icon={Compass} label="Jakarta lies to the" value={compassWord(compass(jk))} note={`Bearing ${jk}° from ${AREA_NAME[area]}`} />}
+            <Fact icon={Gauge} label="Calm vs breezy days" value={`${fmtSigned(calm.anomPct ?? 0, 0)}% / ${fmtSigned(breezy.anomPct ?? 0, 0)}%`} note={(calm.anomPct ?? 0) > 5 ? `Still air lets ${p.short} build up (${calm.days} calm days)` : `Strong wind clears the air; calm days are close to normal (${calm.days})`} />
+            <Fact icon={Compass} label="Most common wind" value={`From the ${compassWord(ex.common.dir)}`} note={`${ex.common.share.toFixed(0)}% of days`} />
+          </div>
+        )}
+      </div>
+    )
+  }
 
   if (tab === 'compare') {
     const two = width >= 820
@@ -243,8 +317,10 @@ function ViewBody({ data, p, tab, area, compareTo, width, height }: { data: Data
 export function ChartDeck({ data, containerH, docked }: { data: Dataset; containerH: number; docked: boolean }) {
   const s = useExplorer()
   const p = data.meta.pollutants.find((x) => x.id === s.pollutant) ?? data.meta.pollutants[0]
-  const views = useViews(data, p, s.area)
-  const view = views.find((v) => v.id === s.tab)!
+  const extras = useExtras()
+  const views = useViews(data, p, s.area, extras)
+  // The wind tab is missing for AOD (no daily data): fall back to the first view.
+  const view = views.find((v) => v.id === s.tab) ?? views[0]
   const idx = views.indexOf(view)
   const [headRef, head] = useSize<HTMLDivElement>()
   const [bodyRef, body] = useSize<HTMLDivElement>()
@@ -376,13 +452,13 @@ export function ChartDeck({ data, containerH, docked }: { data: Dataset; contain
         <Timeline data={data} compact={docked && open} />
 
         {/* View cards with a sliding indicator */}
-        <div role="tablist" aria-label="Charts" data-tour="cards" className="relative mx-3 mb-2.5 grid grid-cols-2 gap-1 rounded-2xl bg-haze p-1 sm:grid-cols-4">
+        <div role="tablist" aria-label="Charts" data-tour="cards" className="relative mx-3 mb-2.5 grid grid-cols-2 gap-1 rounded-2xl bg-haze p-1 sm:[grid-template-columns:repeat(var(--n),minmax(0,1fr))]" style={{ '--n': views.length } as CSSProperties}>
           <span
             aria-hidden
             className="absolute bottom-1 top-1 hidden rounded-xl bg-white shadow-[0_1px_3px_rgb(20_22_28/0.14)] ring-1 ring-ink/5 sm:block"
             style={{
               left: 4,
-              width: 'calc((100% - 8px - 12px) / 4)',
+              width: `calc((100% - 8px - ${(views.length - 1) * 4}px) / ${views.length})`,
               transform: `translateX(calc(${idx} * (100% + 4px)))`,
               transition: 'transform 480ms var(--ease-out-expo)',
             }}
@@ -405,7 +481,7 @@ export function ChartDeck({ data, containerH, docked }: { data: Dataset; contain
                   <span className="block text-[12px] font-semibold leading-tight">{v.label}</span>
                   <span className="block truncate text-[14.5px] font-bold leading-tight text-ink tnum">{v.value}</span>
                 </span>
-                <span className={`hidden transition-colors xl:block ${on ? 'text-alam' : 'text-ink-3'}`}>{v.spark}</span>
+                <span className={`hidden transition-colors ${views.length > 4 ? 'min-[1700px]:block' : 'xl:block'} ${on ? 'text-alam' : 'text-ink-3'}`}>{v.spark}</span>
               </button>
             )
           })}
@@ -448,7 +524,7 @@ export function ChartDeck({ data, containerH, docked }: { data: Dataset; contain
         <div ref={bodyRef} className="mt-3 min-h-0 flex-1 overflow-hidden">
           {open && (body.width > 0 || !docked) && (
             <div key={`${s.tab}`} className="motion-safe:animate-[fade_380ms_ease-out]">
-              <ViewBody data={data} p={p} tab={s.tab} area={s.area} compareTo={s.compareArea !== s.area ? s.compareArea : null} width={body.width || 360} height={chartH} />
+              <ViewBody data={data} p={p} tab={view.id} area={s.area} compareTo={s.compareArea !== s.area ? s.compareArea : null} width={body.width || 360} height={chartH} />
             </div>
           )}
         </div>
@@ -470,7 +546,7 @@ export function ChartDeck({ data, containerH, docked }: { data: Dataset; contain
                 <X size={18} />
               </Dialog.Close>
             </div>
-            <ViewBody data={data} p={p} tab={s.tab} area={s.area} compareTo={s.compareArea !== s.area ? s.compareArea : null} width={1180} height={Math.min(520, Math.round(window.innerHeight * 0.6))} />
+            <ViewBody data={data} p={p} tab={view.id} area={s.area} compareTo={s.compareArea !== s.area ? s.compareArea : null} width={1180} height={Math.min(520, Math.round(window.innerHeight * 0.6))} />
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

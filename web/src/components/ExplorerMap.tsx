@@ -3,10 +3,11 @@ import type { MapLayerMouseEvent, Map as MLMap } from 'maplibre-gl'
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
 import { AREA_NAME } from '../lib/areas'
 import { landuseUrl, preload, rasterUrl } from '../lib/data'
+import { extrasUrl, useExtras, type Extras } from '../lib/extras'
 import { fmtSigned, fmtValue, prefersReducedMotion } from '../lib/format'
 import { MAP_READY, introActive } from './CloudReveal'
 import { RasterCrossfade, VIEWS, addAreaLayers, addFocusVeil, boundsToCorners, createMap, featureBounds, firstLabelLayer, fitView, quietBasemap, setCompareArea, setSelectedArea, setVeil } from '../lib/map'
-import { pixelAt, valueFromPixel } from '../lib/probe'
+import { invert, pixelAt, valueFromPixel } from '../lib/probe'
 import { useExplorer } from '../store'
 import type { AreaId, Dataset } from '../types/data'
 
@@ -65,6 +66,9 @@ export function ExplorerMap({ data }: { data: Dataset }) {
   const [A, setA] = useState<Handle | null>(null)
   const [B, setB] = useState<Handle | null>(null)
   const [split, setSplit] = useState(50)
+  const extras = useExtras()
+  const extrasRef = useRef<Extras | null>(null)
+  extrasRef.current = extras
 
   const p = data.meta.pollutants.find((x) => x.id === s.pollutant) ?? data.meta.pollutants[0]
 
@@ -190,6 +194,40 @@ export function ExplorerMap({ data }: { data: Dataset }) {
             head = 'Land cover here'
             big = nw && nw[3] > 60 ? `Built since ${a}` : base && base[3] > 60 ? `Built up by ${a}` : 'Not built up'
             sub = 'Dynamic World, 10 m pixels'
+          } else if (st.layer === 'trend') {
+            const ex = extrasRef.current
+            const t = ex?.trend?.[st.pollutant]
+            if (!t || !ex?.hotspot) return
+            if (st.hotspots) {
+              const px = await pixelAt(extrasUrl(`hotspot_${st.pollutant}`), data.meta.bounds, lng, lat)
+              head = `${pp.short} trend clusters here`
+              if (!px || px[3] < 60) {
+                big = 'No cluster'
+                sub = 'Changed no differently from its surroundings'
+              } else {
+                const levels = ['90%', '95%', '99%']
+                const all = [...ex.hotspot.cold.map((c, i) => ({ c, hot: false, i })), ...ex.hotspot.hot.map((c, i) => ({ c, hot: true, i }))]
+                const rgb = (h: string) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16))
+                const best = all.reduce((a, b) => {
+                  const d = (x: typeof a) => rgb(x.c).reduce((acc, v, k) => acc + (v - px[k]) ** 2, 0)
+                  return d(b) < d(a) ? b : a
+                })
+                big = best.hot ? 'Worsening cluster' : 'Improving cluster'
+                sub = `${levels[best.i]} confidence (Getis-Ord Gi*)`
+              }
+            } else {
+              const px = await pixelAt(extrasUrl(`trend_${st.pollutant}`), data.meta.bounds, lng, lat)
+              head = `${pp.short} trend here, 2019–2025`
+              if (!px || px[3] < 20) {
+                big = 'No trend'
+                sub = 'Too few clear months to measure'
+              } else {
+                const tt = invert(t.colormap, px)
+                const v = -t.limit + tt * 2 * t.limit
+                big = `${tt < 0.01 ? '≤ ' : tt > 0.99 ? '≥ ' : '≈ '}${fmtSigned(v, 1)}% <span class="u">a year</span>`
+                sub = px[3] > 200 ? 'Statistically significant (p < 0.05)' : 'Not significant: could be noise'
+              }
+            }
           } else {
             const mode = st.layer === 'change' ? 'change' : 'annual'
             const url = mode === 'change' ? rasterUrl(st.pollutant, `diff_${st.diffPair.replace('-', '_')}`) : rasterUrl(st.pollutant, String(year))
@@ -253,6 +291,7 @@ export function ExplorerMap({ data }: { data: Dataset }) {
       map.setPaintProperty('built-new', 'raster-opacity', builtup ? 0.95 : 0)
       if (builtup) raster.show(null)
       else if (s.layer === 'change') raster.show(rasterUrl(s.pollutant, `diff_${s.diffPair.replace('-', '_')}`))
+      else if (s.layer === 'trend') raster.show(extrasUrl(`${s.hotspots ? 'hotspot' : 'trend'}_${s.pollutant}`))
       else raster.show(rasterUrl(s.pollutant, String(year)))
       setSelectedArea(map, h.features, s.area)
       setCompareArea(map, s.compareArea && s.compareArea !== s.area ? s.compareArea : null)
@@ -261,7 +300,7 @@ export function ExplorerMap({ data }: { data: Dataset }) {
     }
     apply(A, s.compare ? s.leftYear : s.year)
     apply(B, s.rightYear)
-  }, [A, B, s.layer, s.pollutant, s.year, s.leftYear, s.rightYear, s.compare, s.diffPair, s.opacity, s.area, s.veil, s.buffer, s.compareArea])
+  }, [A, B, s.layer, s.pollutant, s.year, s.leftYear, s.rightYear, s.compare, s.diffPair, s.hotspots, s.opacity, s.area, s.veil, s.buffer, s.compareArea])
 
   // Keep the view centred in the visible part of the map when the chart sheet grows or shrinks
   const lastInset = useRef(s.insetBottom)
@@ -344,7 +383,7 @@ export function ExplorerMap({ data }: { data: Dataset }) {
         </>
       )}
       <span className="sr-only" aria-live="polite">
-        Map showing {s.layer === 'builtup' ? 'built-up land' : `${p.label}${s.layer === 'change' ? `, change ${s.diffPair}` : s.compare ? `, ${s.leftYear} versus ${s.rightYear}` : `, ${s.year}`}`}
+        Map showing {s.layer === 'builtup' ? 'built-up land' : `${p.label}${s.layer === 'change' ? `, change ${s.diffPair}` : s.layer === 'trend' ? (s.hotspots ? ', trend clusters' : ', trend per year') : s.compare ? `, ${s.leftYear} versus ${s.rightYear}` : `, ${s.year}`}`}
       </span>
     </div>
   )

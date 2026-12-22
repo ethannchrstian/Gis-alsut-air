@@ -1,9 +1,10 @@
 import { create } from 'zustand'
 import { AREA_ORDER, POLLUTANT_ORDER } from './lib/areas'
+import { FEATURES } from './features'
 import type { AreaId, PollutantId } from './types/data'
 
-export type LayerMode = 'annual' | 'change' | 'builtup'
-export type InsightTab = 'trend' | 'season' | 'compare' | 'building'
+export type LayerMode = 'annual' | 'change' | 'trend' | 'builtup'
+export type InsightTab = 'trend' | 'season' | 'compare' | 'building' | 'wind'
 export type SheetSize = 'closed' | 'peek' | 'half' | 'full'
 
 /** A camera move requested by the tour (or anything else that isn't a place selection). */
@@ -29,14 +30,16 @@ export interface ExplorerState {
   /** Pixels of map hidden under the docked chart sheet (not in the URL) */
   insetBottom: number
   veil: boolean
+  /** Trend layer: show Getis-Ord Gi* clusters instead of the per-pixel trend */
+  hotspots: boolean
   buffer: boolean
   viewRequest: ViewRequest | null
   set: (patch: Partial<Omit<ExplorerState, 'set'>>) => void
 }
 
 const YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025]
-const LAYERS: LayerMode[] = ['annual', 'change', 'builtup']
-const TABS: InsightTab[] = ['trend', 'season', 'compare', 'building']
+const LAYERS: LayerMode[] = ['annual', 'change', ...(FEATURES.trendMap ? (['trend'] as const) : []), 'builtup']
+const TABS: InsightTab[] = ['trend', 'season', 'compare', 'building', ...(FEATURES.wind ? (['wind'] as const) : [])]
 
 function fromUrl(): Partial<ExplorerState> {
   if (typeof window === 'undefined') return {}
@@ -56,6 +59,7 @@ function fromUrl(): Partial<ExplorerState> {
     if (YEARS.includes(a) && YEARS.includes(b) && a < b) out.diffPair = d
   }
   if (q.get('c') === '1') out.compare = true
+  if (q.get('hs') === '1') out.hotspots = true
   const t = q.get('t') as InsightTab | null
   if (t && TABS.includes(t)) out.tab = t
   const vs = q.get('vs') as AreaId | null
@@ -83,6 +87,7 @@ export const useExplorer = create<ExplorerState>((set) => ({
   compareArea: null,
   insetBottom: 0,
   veil: true,
+  hotspots: false,
   buffer: false,
   viewRequest: null,
   ...fromUrl(),
@@ -106,6 +111,7 @@ export function startUrlSync() {
     q.set('a', s.area)
     q.set('l', s.layer)
     if (s.layer === 'change') q.set('d', s.diffPair)
+    if (s.layer === 'trend' && s.hotspots) q.set('hs', '1')
     q.set('t', s.tab)
     if (s.compareArea) q.set('vs', s.compareArea)
     if (s.compare) {

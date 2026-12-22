@@ -6,6 +6,7 @@ import {
   TooltipComponent,
   AriaComponent,
   DataZoomComponent,
+  PolarComponent,
 } from 'echarts/components'
 import * as echarts from 'echarts/core'
 import { SVGRenderer } from 'echarts/renderers'
@@ -21,6 +22,7 @@ echarts.use([
   MarkLineComponent,
   AriaComponent,
   DataZoomComponent,
+  PolarComponent,
   SVGRenderer,
 ])
 
