@@ -84,7 +84,7 @@ The web app reads only these files from `/web/public/data`. Analysis must produc
 
 Goal: a working skeleton both sides can build on.
 
-- [x] Create the repo layout from CLAUDE.md
+- [x] Create the repo layout
 - [x] `analysis/requirements.txt`: earthengine-api, geemap, pandas, numpy, rasterio, matplotlib, pymannkendall, jupyter
 - [x] `.gitignore` for Python, Node, notebook checkpoints, raw GeoTIFFs
 - [x] `analysis/config.py` holding the Earth Engine project id, year range, AOI paths, dataset ids, and output paths in one place
