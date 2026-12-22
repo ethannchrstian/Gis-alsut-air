@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 
 import { AREA_NAME } from '../lib/areas'
 import { landuseUrl, preload, rasterUrl } from '../lib/data'
 import { fmtSigned, fmtValue, prefersReducedMotion } from '../lib/format'
+import { MAP_READY, introActive } from './CloudReveal'
 import { RasterCrossfade, VIEWS, addAreaLayers, addFocusVeil, boundsToCorners, createMap, featureBounds, firstLabelLayer, fitView, quietBasemap, setCompareArea, setSelectedArea, setVeil } from '../lib/map'
 import { pixelAt, valueFromPixel } from '../lib/probe'
 import { useExplorer } from '../store'
@@ -71,7 +72,16 @@ export function ExplorerMap({ data }: { data: Dataset }) {
   useEffect(() => {
     if (!elA.current) return
     const map = setupMap(elA.current, data, setA, true)
-    map.once('load', () => window.setTimeout(() => fitView(map, VIEWS.focus, true, explorerPadding()), 60))
+    map.once('load', () => {
+      if (introActive()) {
+        // Start high over West Java, then descend onto Alam Sutera as the clouds part.
+        map.fitBounds(VIEWS.wide, { duration: 0 })
+        map.once('idle', () => {
+          window.dispatchEvent(new Event(MAP_READY))
+          fitView(map, VIEWS.focus, false, explorerPadding(), 3200)
+        })
+      } else window.setTimeout(() => fitView(map, VIEWS.focus, true, explorerPadding()), 60)
+    })
     const ro = new ResizeObserver(() => map.resize())
     ro.observe(elA.current)
     return () => {

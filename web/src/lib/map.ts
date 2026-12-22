@@ -15,6 +15,7 @@ export type Bounds = [[number, number], [number, number]]
 
 /** Named views used by the story and explorer; fitted to the screen, so they work on phones too. */
 export const VIEWS = {
+  wide: [[105.6, -7.3], [107.8, -5.6]] as Bounds,
   region: [[106.0, -6.62], [107.0, -5.95]] as Bounds,
   focus: [[106.54, -6.36], [106.98, -6.1]] as Bounds,
   townships: [[106.565, -6.345], [106.765, -6.205]] as Bounds,

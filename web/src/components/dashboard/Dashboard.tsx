@@ -13,6 +13,7 @@ import { MethodSheet } from './MethodSheet'
 import { Tour } from './Tour'
 import { VerdictPanel } from './VerdictPanel'
 import { Welcome } from './Welcome'
+import { CloudReveal } from '../CloudReveal'
 
 const SEEN = 'alam-sutera-air:welcomed'
 const TOURED = 'alam-sutera-air:toured'
@@ -68,6 +69,8 @@ const SHORTCUTS: [string, string][] = [
 export function Dashboard({ data }: { data: Dataset }) {
   const [welcome, setWelcome] = useState(() => !hasExplorerParams() && !localStorage.getItem(SEEN))
   const [tour, setTour] = useState<number | null>(null)
+  const [intro, setIntro] = useState(true)
+  const endIntro = useCallback(() => setIntro(false), [])
   const [toured, setToured] = useState(() => !!localStorage.getItem(TOURED))
   const [method, setMethod] = useState(false)
   const [keys, setKeys] = useState(false)
@@ -161,7 +164,7 @@ export function Dashboard({ data }: { data: Dataset }) {
   // Keyboard shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (tour !== null || welcome || method || e.metaKey || e.ctrlKey || e.altKey) return
+      if (intro || tour !== null || welcome || method || e.metaKey || e.ctrlKey || e.altKey) return
       const t = e.target as HTMLElement
       if (t.closest('input, textarea, [role="combobox"], [role="listbox"], [role="slider"], [role="tab"], [role="radio"], [contenteditable]')) return
       const st = useExplorer.getState()
@@ -211,7 +214,7 @@ export function Dashboard({ data }: { data: Dataset }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [data, tour, welcome, method, startTour])
+  }, [data, intro, tour, welcome, method, startTour])
 
   return (
     <div className="flex min-h-[100svh] flex-col bg-white lg:h-[100svh] lg:overflow-hidden">
@@ -298,7 +301,8 @@ export function Dashboard({ data }: { data: Dataset }) {
         </aside>
       </main>
 
-      <Welcome data={data} open={welcome} onTour={startTour} onClose={exploreAlone} />
+      {intro && <CloudReveal onDone={endIntro} />}
+      <Welcome data={data} open={welcome && !intro} onTour={startTour} onClose={exploreAlone} />
       <MethodSheet data={data} open={method} onOpenChange={setMethod} />
       {tour !== null && <Tour data={data} step={tour} onStep={setTour} onClose={() => setTour(null)} />}
 
