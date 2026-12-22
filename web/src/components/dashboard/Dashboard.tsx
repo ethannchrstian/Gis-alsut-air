@@ -9,6 +9,7 @@ import type { Dataset } from '../../types/data'
 import { ExplorerMap } from '../ExplorerMap'
 import { ChartDeck } from './ChartDeck'
 import { ControlsCard } from './ControlsCard'
+import { LogoMark } from '../Logo'
 import { MethodSheet } from './MethodSheet'
 import { Tour } from './Tour'
 import { VerdictPanel } from './VerdictPanel'
@@ -219,14 +220,11 @@ export function Dashboard({ data }: { data: Dataset }) {
   return (
     <div className="flex min-h-[100svh] flex-col bg-white lg:h-[100svh] lg:overflow-hidden">
       <header className="relative z-[var(--z-sticky)] flex items-center gap-3 border-b border-rule bg-white px-4 py-2.5 lg:px-5">
-        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden className="shrink-0">
-          <rect width="32" height="32" rx="8" fill="#14161c" />
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <rect key={i} x={5 + i * 3.8} y="9" width="3.2" height="14" rx="1" fill={['#fcd9b8', '#f7a26b', '#d9480f', '#f7a26b', '#9c3410', '#fcd9b8'][i]} />
-          ))}
-        </svg>
+        <LogoMark size={30} className="shrink-0" />
         <div className="min-w-0">
-          <h1 className="truncate text-[1.08rem] font-bold leading-tight">Alam Sutera Air</h1>
+          <h1 className="truncate text-[1.08rem] font-bold leading-tight tracking-[-0.01em]">
+            Alsut Air <span className="text-alam-ink">Watch</span>
+          </h1>
           <p className="ui hidden truncate text-[12px] text-ink-2 sm:block">Is the air getting better? Satellite data 2019 to 2025, analysed in Google Earth Engine</p>
         </div>
         <nav aria-label="Page" className="ml-auto flex items-center gap-2">

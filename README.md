@@ -1,4 +1,6 @@
-# The air over Alam Sutera, 2019–2025
+<img src="docs/logo.png" alt="Alsut Air Watch" width="450">
+
+# Alsut Air Watch: the air over Alam Sutera, 2019–2025
 
 A web GIS data story and explorer: has air pollution over Alam Sutera (Tangerang, Banten) changed since 2019, how does
 it compare with Jakarta, four neighbouring townships, Tangerang City and a rural reference, and does it follow
