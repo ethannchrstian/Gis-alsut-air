@@ -321,7 +321,7 @@ Goal: the final site live.
 
 - [x] Replace the mock data with the real exports from Milestones 3–5
 - [x] Re-check the legends, bounds and stat cards against FINDINGS.md
-- [x] Deploy to Vercel (2026-12-19): https://alam-sutera-air.vercel.app, connected to GitHub (ethannchrstian/alam-sutera-air), root directory `web`, auto-deploys on push to main
+- [x] Deploy to Vercel (2026-12-19): https://alam-sutera-air.vercel.app, connected to GitHub (ethannchrstian/Gis-alsut-air), root directory `web`, auto-deploys on push to main
 - [x] Test the live URL (desktop checked; files and data load)
 - [ ] Add the live link (done) and screenshots to the README
 

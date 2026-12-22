@@ -4,7 +4,7 @@ A web GIS data story and explorer: has air pollution over Alam Sutera (Tangerang
 it compare with Jakarta, four neighbouring townships, Tangerang City and a rural reference, and does it follow
 development? All satellite processing is done in Google Earth Engine.
 
-**Live site: https://alam-sutera-air.vercel.app** · Code: https://github.com/ethannchrstian/alam-sutera-air
+**Live site: https://alam-sutera-air.vercel.app** · Code: https://github.com/ethannchrstian/Gis-alsut-air
 
 **Finding:** NO₂ over Alam Sutera is falling slowly (about −2.2 µmol/m² per year after adjusting for rainfall), at the
 same pace as Jakarta. The change is regional, driven by weather and region-wide traffic, not by construction inside the
